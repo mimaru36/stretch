@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FCE4EC" />
+  <title>おっとっとストレッチ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-50: #FFF7FA;
+      --pink-100: #FCE4EC;
+      --pink-200: #F8BBD0;
+      --pink-300: #F48FB1;
+      --pink-400: #EC709A;
+      --pink-500: #E05686;
+      --coral-400: #F28B82;
+      --lav-400: #B685B8;
+      --ink: #4A2C3A;
+      --muted: #9E7889;
+      --surface: rgba(255, 255, 255, 0.90);
+      --shadow-soft: 0 12px 30px -8px rgba(236, 112, 154, 0.18);
+      --shadow-btn: 0 10px 24px -6px rgba(236, 112, 154, 0.36);
+      --shadow-chip: 0 8px 18px -6px rgba(182, 133, 184, 0.35);
+      --grad-bg: linear-gradient(180deg, #FFF7FA 0%, #FCE4EC 100%);
+      --grad-pink: linear-gradient(135deg, #EC709A 0%, #F48FB1 100%);
+      --grad-coral: linear-gradient(135deg, #F07B93 0%, #F6A09A 100%);
+      --grad-symptom: linear-gradient(135deg, #D98BB5 0%, #EC99B3 100%);
+      --grad-soft: linear-gradient(135deg, #FCE4EC 0%, #FFF2F6 100%);
+      --radius-xl: 26px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--grad-bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+      outline: none;
+    }
+
+    /* アプリ外枠 */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--grad-bg);
+      box-shadow: 0 0 60px rgba(236, 112, 154, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* 背景グラデーションオーブ */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(68px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 240px; height: 240px; background: rgba(248, 187, 208, 0.65); top: -70px; left: -70px; }
+    .orb-2 { width: 250px; height: 250px; background: rgba(244, 143, 177, 0.34); top: 240px; right: -90px; }
+    .orb-3 { width: 220px; height: 220px; background: rgba(252, 228, 236, 0.92); bottom: 80px; left: -60px; }
+
+    /* メイン領域 */
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      padding: 18px 18px 104px;
+    }
+
+    .view { display: none; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; }
+
+    /* 共通カード＆タップ演出 */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tap {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+    .tap:active { transform: scale(0.94); }
+
+    /* ヘッダー */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .app-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .pill.streak-pill {
+      background: var(--grad-pink);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(236, 112, 154, 0.45);
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-400);
+    }
+    .icon-btn.muted { color: var(--muted); opacity: 0.7; }
+
+    /* 週間ハビットバー */
+    .week-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .week-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 22px;
+      padding: 0 2px;
+    }
+    .date-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .today-back-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-400);
+      display: none;
+    }
+    .today-back-btn.show { display: inline-flex; align-items: center; gap: 4px; }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+    }
+    .day-pill {
+      position: relative;
+      border-radius: 18px;
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--muted);
+      transition: all 0.22s ease;
+    }
+    .day-pill.lv1 {
+      background: linear-gradient(180deg, #FCE4EC 0%, #F8BBD0 100%);
+      color: var(--ink);
+    }
+    .day-pill.lv2 {
+      background: var(--grad-pink);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -6px rgba(236, 112, 154, 0.5);
+    }
+    .day-pill.selected {
+      box-shadow: 0 0 0 2.5px #EC709A, 0 10px 20px -6px rgba(236, 112, 154, 0.35);
+      transform: translateY(-2px);
+    }
+    .day-pill.lv2.selected {
+      box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 4.5px #EC709A, 0 10px 20px -6px rgba(236, 112, 154, 0.45);
+    }
+    .day-label { font-size: 10px; font-weight: 700; opacity: 0.85; }
+    .day-num { font-size: 12px; font-weight: 800; }
+    .day-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.32);
+    }
+    .day-pill:not(.lv1):not(.lv2) .day-icon {
+      background: var(--pink-100);
+      opacity: 0.55;
+    }
+    .sym-dot-mini {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--lav-400);
+    }
+    .day-pill.lv2 .sym-dot-mini { background: #FFF2F6; }
+
+    /* ラッコステージ */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+    }
+    .otter-touch-area {
+      position: relative;
+      width: 224px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .otter-glow {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 72%);
+      pointer-events: none;
+    }
+    .otter-rig {
+      position: relative;
+      width: 192px;
+      height: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+    .otter-rig.squish {
+      animation: squishPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .otter-sprite-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .otter-base-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(236, 112, 154, 0.22));
+      pointer-events: none;
+    }
+    .otter-gear-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .gear-piece {
+      position: absolute;
+      transform-origin: center center;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(74, 44, 58, 0.16));
+    }
+
+    /* タップ吹き出し */
+    .bubble {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-soft);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pink-500);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .bubble.show {
+      animation: bubblePop 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 独立カード共通見出し */
+    .section-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* 「やったこと」2大ボタン */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .action-btn {
+      position: relative;
+      padding: 18px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--grad-soft);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px -6px rgba(236, 112, 154, 0.16);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .action-btn.active {
+      background: var(--grad-pink);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+    .action-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--pink-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+    }
+    .action-btn.active .action-icon {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+    .action-label {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .action-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .action-btn.active .action-check {
+      opacity: 1;
+      transform: scale(1);
+      background: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    /* 「症状」4トグルチップ */
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .symptom-chip {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--pink-50);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .symptom-chip .sym-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--lav-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .symptom-chip.active {
+      background: var(--grad-symptom);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-chip);
+    }
+    .symptom-chip.active .sym-ico {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* ===================================================
+       きろく画面
+    =================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-card {
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .stat-num { font-size: 24px; font-weight: 800; }
+    .stat-num.pink { color: var(--pink-400); }
+
+    /* 月間カレンダー */
+    .cal-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cal-month {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+    .cal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pink-50);
+      color: var(--pink-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-cell {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: var(--pink-50);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+    .cal-cell.empty { background: transparent; pointer-events: none; }
+    .cal-cell.lv1 { background: #F8BBD0; color: var(--ink); }
+    .cal-cell.lv2 { background: var(--grad-pink); color: #FFFFFF; box-shadow: 0 4px 12px -4px rgba(236, 112, 154, 0.5); }
+    .cal-cell.selected { box-shadow: 0 0 0 2px #EC709A; }
+    .cal-cell.lv2.selected { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #EC709A; }
+    .cal-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 5px;
+    }
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .cal-cell:not(.lv2) .cal-dot { background: var(--pink-400); }
+    .cal-sym-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--lav-400);
+    }
+    .cal-cell.lv2 .cal-sym-dot { background: #FFF2F6; }
+
+    /* カレンダー下の選択日エディタ */
+    .day-editor {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .editor-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mini-chip {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-50);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+    .mini-chip.act-on {
+      background: var(--grad-pink);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px rgba(236, 112, 154, 0.45);
+    }
+    .mini-chip.sym-on {
+      background: var(--grad-symptom);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px rgba(182, 133, 184, 0.45);
+    }
+
+    /* 今月の内訳横バーグラフ */
+    .bars-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 28px;
+      align-items: center;
+      gap: 10px;
+    }
+    .bar-label { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .bar-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-50);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--grad-pink);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar-fill.sym { background: var(--grad-symptom); }
+    .bar-val { font-size: 12px; font-weight: 800; text-align: right; color: var(--muted); }
+
+    /* ===================================================
+       へや画面
+    =================================================== */
+    .room-preview {
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .pose-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--pink-50);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+    }
+    .pose-tab {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .pose-tab.active {
+      background: var(--grad-pink);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px rgba(236, 112, 154, 0.45);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .item-card {
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid transparent;
+    }
+    .item-card.equipped { border-color: var(--pink-400); }
+    .item-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--grad-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .item-thumb img { width: 38px; height: 38px; object-fit: contain; }
+    .item-name { font-size: 11px; font-weight: 800; }
+    .item-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-50);
+      color: var(--muted);
+    }
+    .item-tag.owned { background: var(--pink-100); color: var(--pink-400); }
+    .item-tag.equipped { background: var(--grad-pink); color: #FFFFFF; }
+
+    /* ボトムナビ（3タブ） */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      padding: 10px 18px calc(14px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 -10px 30px -8px rgba(236, 112, 154, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 40;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .nav-btn.active { color: var(--pink-400); }
+
+    /* パーティクル */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      animation: particleRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 90;
+    }
+
+    /* アニメーション */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes squishPop {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.1, 0.9); }
+      60% { transform: scale(0.94, 1.07) translateY(-8px); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -6px) scale(0.96); }
+    }
+    @keyframes particleRise {
+      0% { opacity: 0.95; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), -86px) scale(1.15) rotate(var(--rot)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <main>
+      <!-- ===================================================
+           1. ホーム画面
+      =================================================== -->
+      <section id="view-home" class="view active">
+        <header class="top-bar">
+          <div class="title-group">
+            <h1 class="app-title">おっとっと</h1>
+            <div class="pill streak-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.8 2.4c.3 2.5-.9 4.5-2.6 6.1-1.6 1.5-2.7 3.2-2.7 5.3 0 2.5 2 4.6 4.5 4.6s4.5-2.1 4.5-4.6c0-1.3-.5-2.5-1.3-3.5.1 1.3-.5 2.3-1.4 2.8.5-2.2-.1-4.8-1-6.9-.1-.3-.2-.6 0-.8z"/>
+              </svg>
+              <span id="pill-streak">0</span>
+            </div>
+          </div>
+
+          <div class="pill-group">
+            <div class="pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#F48FB1">
+                <path d="M12 4C6.8 4 3 8.1 3 13.2c0 2.6 1.6 4.8 4.2 5.4l1.1 1.4h7.4l1.1-1.4c2.6-.6 4.2-2.8 4.2-5.4C21 8.1 17.2 4 12 4z"/>
+              </svg>
+              <span id="pill-shells">0</span>
+            </div>
+            <button id="sound-toggle-btn" class="icon-btn tap" onclick="toggleSound()" aria-label="サウンド"></button>
+          </div>
+        </header>
+
+        <!-- 週間ハビットバー -->
+        <div class="week-wrap">
+          <div class="week-meta">
+            <span id="home-date-label" class="date-badge">今日</span>
+            <button id="back-today-btn" class="today-back-btn tap" onclick="selectHomeDate(todayKey())">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              <span>今日へ</span>
+            </button>
+          </div>
+          <div id="week-grid" class="week-grid"></div>
+        </div>
+
+        <!-- ラッコステージ -->
+        <div class="hero-stage">
+          <div id="hero-bubble" class="bubble"></div>
+          <div id="hero-touch" class="otter-touch-area" onclick="onOtterTap(event)">
+            <div class="otter-glow"></div>
+            <div id="hero-rig" class="otter-rig">
+              <div id="hero-otter-stage" class="otter-sprite-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 「やったこと」独立カード -->
+        <div class="card section-card">
+          <div class="section-head">
+            <span class="section-title">やったこと</span>
+          </div>
+          <div class="action-grid">
+            <button id="btn-stretch" class="action-btn tap" onclick="toggleAction('stretch', event)">
+              <div class="action-check">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div class="action-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2.2" fill="currentColor" stroke="none"/>
+                  <path d="M6 10.5l6 2 6-2"/>
+                  <path d="M12 12.5V19"/>
+                  <path d="M9 21l3-2 3 2"/>
+                </svg>
+              </div>
+              <span class="action-label">ストレッチ</span>
+            </button>
+
+            <button id="btn-roller" class="action-btn tap" onclick="toggleAction('roller', event)">
+              <div class="action-check">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div class="action-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="8" width="18" height="8" rx="4"/>
+                  <ellipse cx="17" cy="12" rx="2" ry="4"/>
+                  <path d="M7 10.5v3M10.5 10.5v3"/>
+                </svg>
+              </div>
+              <span class="action-label">フォームローラー</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 「症状」独立カード -->
+        <div class="card section-card">
+          <div class="section-head">
+            <span class="section-title">症状</span>
+          </div>
+          <div class="symptom-grid">
+            <button id="sym-headache" class="symptom-chip tap" onclick="toggleSymptom('headache')">
+              <span class="sym-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+                </svg>
+              </span>
+              <span>頭痛</span>
+            </button>
+            <button id="sym-shoulder" class="symptom-chip tap" onclick="toggleSymptom('shoulder')">
+              <span class="sym-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="7" r="3"/>
+                  <path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>
+                </svg>
+              </span>
+              <span>肩こり痛</span>
+            </button>
+            <button id="sym-neck" class="symptom-chip tap" onclick="toggleSymptom('neck')">
+              <span class="sym-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="6" r="3"/>
+                  <path d="M12 9v5"/>
+                  <path d="M8 14h8"/>
+                  <path d="M9 19l3-5 3 5"/>
+                </svg>
+              </span>
+              <span>首こり痛</span>
+            </button>
+            <button id="sym-nausea" class="symptom-chip tap" onclick="toggleSymptom('nausea')">
+              <span class="sym-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                  <path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                </svg>
+              </span>
+              <span>吐き気</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================
+           2. きろく画面
+      =================================================== -->
+      <section id="view-record" class="view">
+        <header class="top-bar">
+          <h1 class="app-title">きろく</h1>
+        </header>
+
+        <!-- サマリー3カード -->
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">連続日数</span>
+            <span id="rec-streak" class="stat-num pink">0</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">今月達成</span>
+            <span id="rec-month-days" class="stat-num">0</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">累計ケア</span>
+            <span id="rec-total" class="stat-num">0</span>
+          </div>
+        </div>
+
+        <!-- 月間ハビットカレンダー -->
+        <div class="card cal-card">
+          <div class="cal-header">
+            <span id="cal-month-label" class="cal-month">2026年12月</span>
+            <div class="cal-nav">
+              <button class="cal-nav-btn tap" onclick="shiftCalMonth(-1)" aria-label="前月">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+              <button class="cal-nav-btn tap" onclick="shiftCalMonth(1)" aria-label="翌月">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span>
+          </div>
+          <div id="cal-grid" class="cal-grid"></div>
+        </div>
+
+        <!-- 選択日のコンパクト編集カード -->
+        <div class="card day-editor">
+          <span id="cal-selected-label" class="section-title">12月13日</span>
+          <div id="cal-editor-actions" class="editor-row"></div>
+          <div id="cal-editor-symptoms" class="editor-row"></div>
+        </div>
+
+        <!-- 今月の内訳バーグラフ -->
+        <div class="card bars-card">
+          <span class="section-title">今月のケア</span>
+          <div id="bars-actions" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <span class="section-title" style="margin-top:6px;">今月の症状</span>
+          <div id="bars-symptoms" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================
+           3. へや画面
+      =================================================== -->
+      <section id="view-room" class="view">
+        <header class="top-bar">
+          <h1 class="app-title">へや</h1>
+          <div class="pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#F48FB1">
+              <path d="M12 4C6.8 4 3 8.1 3 13.2c0 2.6 1.6 4.8 4.2 5.4l1.1 1.4h7.4l1.1-1.4c2.6-.6 4.2-2.8 4.2-5.4C21 8.1 17.2 4 12 4z"/>
+            </svg>
+            <span id="room-shells">0</span>
+          </div>
+        </header>
+
+        <div class="card room-preview">
+          <div class="otter-rig" style="width:180px; height:180px;">
+            <div id="room-otter-stage" class="otter-sprite-box"></div>
+          </div>
+          <div class="pose-tabs">
+            <button class="pose-tab tap" data-pose="relax" onclick="setRoomPose('relax')">リラックス</button>
+            <button class="pose-tab tap" data-pose="cheer" onclick="setRoomPose('cheer')">応援</button>
+            <button class="pose-tab tap" data-pose="yay" onclick="setRoomPose('yay')">バンザイ</button>
+          </div>
+        </div>
+
+        <div id="room-items" class="items-grid"></div>
+      </section>
+    </main>
+
+    <!-- ボトムナビ（3タブ） -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active tap" data-tab="home" onclick="switchTab('home')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.3 3.3a1.2 1.2 0 0 1 1.4 0l7.5 6a1.2 1.2 0 0 1 .45.94V19a2 2 0 0 1-2 2h-4.2a1 1 0 0 1-1-1v-4.5a1.45 1.45 0 0 0-2.9 0V20a1 1 0 0 1-1 1H5.35a2 2 0 0 1-2-2v-8.76a1.2 1.2 0 0 1 .45-.94l7.5-6z"/>
+        </svg>
+        <span>ホーム</span>
+      </button>
+      <button class="nav-btn tap" data-tab="record" onclick="switchTab('record')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="4" y="13" width="4" height="7" rx="2"/>
+          <rect x="10" y="9" width="4" height="11" rx="2"/>
+          <rect x="16" y="4" width="4" height="16" rx="2"/>
+        </svg>
+        <span>きろく</span>
+      </button>
+      <button class="nav-btn tap" data-tab="room" onclick="switchTab('room')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3l2.2 4.9 5.3.6-4 3.6 1.1 5.2L12 14.7 7.4 17.3l1.1-5.2-4-3.6 5.3-.6L12 3z"/>
+        </svg>
+        <span>へや</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. スプライトシート設定（GitHub直接配置用・自動読み込み）
+    ========================================================================= */
+    const SPRITE_PATHS = [
+      './otter_sheet.png',
+      './Gemini_Generated_Image_d64ap3d64ap3d64a.png'
+    ];
+
+    const SPRITE_RECTS = {
+      relax:   { x: 0.02, y: 0.05, w: 0.41, h: 0.41 },
+      cheer:   { x: 0.42, y: 0.05, w: 0.30, h: 0.61 },
+      yay:     { x: 0.70, y: 0.05, w: 0.28, h: 0.63 },
+      angry:   { x: 0.03, y: 0.50, w: 0.17, h: 0.20 },
+      smirk:   { x: 0.20, y: 0.50, w: 0.17, h: 0.20 },
+      sakura:  { x: 0.08, y: 0.71, w: 0.12, h: 0.25 },
+      crown:   { x: 0.22, y: 0.71, w: 0.10, h: 0.25 },
+      glasses: { x: 0.35, y: 0.71, w: 0.15, h: 0.25 },
+      ribbon:  { x: 0.54, y: 0.71, w: 0.12, h: 0.25 },
+      starpin: { x: 0.70, y: 0.71, w: 0.10, h: 0.25 },
+      scarf:   { x: 0.81, y: 0.71, w: 0.16, h: 0.25 }
+    };
+
+    const GEAR_PRESETS = {
+      relax: {
+        crown:   { left: '16%', top: '16%', width: '17%', rot: -24 },
+        sakura:  { left: '28%', top: '22%', width: '19%', rot: 14 },
+        glasses: { left: '18%', top: '31%', width: '21%', rot: -16 },
+        ribbon:  { left: '25%', top: '20%', width: '16%', rot: 12 },
+        starpin: { left: '10%', top: '24%', width: '13%', rot: -18 },
+        scarf:   { left: '26%', top: '44%', width: '27%', rot: -32 }
+      },
+      cheer: {
+        crown:   { left: '57%', top: '7%',  width: '18%', rot: 4 },
+        sakura:  { left: '68%', top: '14%', width: '20%', rot: 18 },
+        glasses: { left: '57%', top: '20%', width: '23%', rot: 0 },
+        ribbon:  { left: '66%', top: '12%', width: '17%', rot: 16 },
+        starpin: { left: '48%', top: '14%', width: '13%', rot: -14 },
+        scarf:   { left: '57%', top: '34%', width: '30%', rot: 2 }
+      },
+      yay: {
+        crown:   { left: '56%', top: '4%',  width: '18%', rot: 2 },
+        sakura:  { left: '67%', top: '11%', width: '19%', rot: 16 },
+        glasses: { left: '56%', top: '17%', width: '23%', rot: 0 },
+        ribbon:  { left: '65%', top: '9%',  width: '17%', rot: 14 },
+        starpin: { left: '47%', top: '11%', width: '13%', rot: -12 },
+        scarf:   { left: '56%', top: '31%', width: '30%', rot: 0 }
+      }
+    };
+
+    const ACTION_DEFS = [
+      { id: 'stretch', label: 'ストレッチ' },
+      { id: 'roller',  label: 'フォームローラー' }
+    ];
+
+    const SYMPTOM_DEFS = [
+      { id: 'headache', label: '頭痛' },
+      { id: 'shoulder', label: '肩こり痛' },
+      { id: 'neck',     label: '首こり痛' },
+      { id: 'nausea',   label: '吐き気' }
+    ];
+
+    const ITEMS = [
+      { id: 'sakura',  name: '桜',       price: 20 },
+      { id: 'crown',   name: '王冠',     price: 30 },
+      { id: 'glasses', name: '丸メガネ', price: 30 },
+      { id: 'ribbon',  name: 'リボン',   price: 20 },
+      { id: 'starpin', name: '星ピン',   price: 20 },
+      { id: 'scarf',   name: 'マフラー', price: 40 }
+    ];
+
+    const QUOTES = ['いいかんじ', 'すっきり', 'ファイト', 'えらい', 'ゆるめよう', 'ナイス'];
+
+    /* =========================================================================
+       2. 状態管理（localStorage）
+    ========================================================================= */
+    const STORAGE_KEY = 'ottotto_habit_v4';
+    const DEFAULT_STATE = {
+      sound: true,
+      shells: 40,
+      owned: ['crown'],
+      equipped: ['crown'],
+      logs: {} // 'YYYY-MM-DD': { actions:{stretch,roller}, symptoms:{headache,shoulder,neck,nausea}, rewarded:{stretch,roller} }
+    };
+
+    let state = loadState();
+    let sprites = {};
+    let selectedHomeDate = todayKey();
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedCalDate = todayKey();
+    let roomPose = 'cheer';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function formatDateKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function todayKey() {
+      return formatDateKey(new Date());
+    }
+
+    function offsetDateKey(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return formatDateKey(d);
+    }
+
+    function getDayLog(key) {
+      if (!state.logs[key]) {
+        state.logs[key] = {
+          actions: { stretch: false, roller: false },
+          symptoms: { headache: false, shoulder: false, neck: false, nausea: false },
+          rewarded: { stretch: false, roller: false }
+        };
+      }
+      return state.logs[key];
+    }
+
+    function getActionCount(key) {
+      const log = state.logs[key];
+      if (!log) return 0;
+      return (log.actions.stretch ? 1 : 0) + (log.actions.roller ? 1 : 0);
+    }
+
+    function hasAnySymptom(key) {
+      const log = state.logs[key];
+      if (!log) return false;
+      return Object.values(log.symptoms).some(Boolean);
+    }
+
+    function calcStreak() {
+      let streak = 0;
+      const startOffset = getActionCount(todayKey()) > 0 ? 0 : -1;
+      for (let i = startOffset; i >= -365; i--) {
+        if (getActionCount(offsetDateKey(i)) > 0) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    /* =========================================================================
+       3. スプライトシート自動切り出し＆外周フラッドフィル透過
+    ========================================================================= */
+    async function initSpriteSheet() {
+      for (const path of SPRITE_PATHS) {
+        try {
+          const img = await loadImage(path);
+          processSpriteSheet(img);
+          return;
+        } catch {}
+      }
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function processSpriteSheet(img) {
+      const sw = img.naturalWidth || img.width;
+      const sh = img.naturalHeight || img.height;
+      const out = {};
+
+      for (const [key, r] of Object.entries(SPRITE_RECTS)) {
+        const sx = Math.floor(sw * r.x);
+        const sy = Math.floor(sh * r.y);
+        const w = Math.max(1, Math.floor(sw * r.w));
+        const h = Math.max(1, Math.floor(sh * r.h));
+
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, sx, sy, w, h, 0, 0, w, h);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        floodFillTransparent(imgData.data, w, h);
+        ctx.putImageData(imgData, 0, 0);
+        out[key] = trimCanvas(c);
+      }
+      sprites = out;
+      renderAll();
+    }
+
+    function floodFillTransparent(data, w, h) {
+      const total = w * h;
+      const visited = new Uint8Array(total);
+      const isBg = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      let head = 0, tail = 0;
+
+      const isWhiteBg = (idx) => {
+        const i = idx * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+        if (a < 20) return true;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        return r >= 232 && g >= 232 && b >= 232 && (max - min) <= 22;
+      };
+
+      const push = (x, y) => {
+        const idx = y * w + x;
+        if (!visited[idx] && isWhiteBg(idx)) {
+          visited[idx] = 1;
+          isBg[idx] = 1;
+          queue[tail++] = idx;
+        }
+      };
+
+      for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+      for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+
+      while (head < tail) {
+        const idx = queue[head++];
+        data[idx * 4 + 3] = 0;
+        const x = idx % w;
+        const y = (idx - x) / w;
+        if (x > 0)     push(x - 1, y);
+        if (x < w - 1) push(x + 1, y);
+        if (y > 0)     push(x, y - 1);
+        if (y < h - 1) push(x, y + 1);
+      }
+
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const idx = y * w + x;
+          if (isBg[idx]) continue;
+          if (isBg[idx - 1] || isBg[idx + 1] || isBg[idx - w] || isBg[idx + w]) {
+            const i = idx * 4;
+            const lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
+            if (lum > 215) {
+              data[i + 3] = Math.round(data[i + 3] * Math.max(0.15, (255 - lum) / 40));
+            }
+          }
+        }
+      }
+    }
+
+    function trimCanvas(canvas) {
+      const w = canvas.width, h = canvas.height;
+      const data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3] > 20) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            found = true;
+          }
+        }
+      }
+      if (!found) return canvas.toDataURL('image/png');
+      const pad = 2;
+      const cx = Math.max(0, minX - pad);
+      const cy = Math.max(0, minY - pad);
+      const cw = Math.min(w - cx, maxX - minX + 1 + pad * 2);
+      const ch = Math.min(h - cy, maxY - minY + 1 + pad * 2);
+      const out = document.createElement('canvas');
+      out.width = cw;
+      out.height = ch;
+      out.getContext('2d').drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
+      return out.toDataURL('image/png');
+    }
+
+    /* =========================================================================
+       4. フォールバックSVG＆ラッコ合成レンダラー
+    ========================================================================= */
+    function fallbackOtterSVG(pose) {
+      const arms = pose === 'yay'
+        ? `<path d="M74 114 L52 66" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/><path d="M146 114 L168 66" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/>`
+        : pose === 'cheer'
+        ? `<path d="M74 118 L52 84" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/><path d="M146 118 L168 84" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/><circle cx="48" cy="78" r="14" fill="#FFE082"/><circle cx="172" cy="78" r="14" fill="#FFE082"/>`
+        : `<ellipse cx="76" cy="134" rx="14" ry="9" fill="#F48FB1" transform="rotate(-18 76 134)"/><ellipse cx="144" cy="134" rx="14" ry="9" fill="#F48FB1" transform="rotate(18 144 134)"/>`;
+
+      return `
+        <svg viewBox="0 0 220 220" style="width:92%;height:92%;filter:drop-shadow(0 12px 18px rgba(236,112,154,0.22));">
+          <defs>
+            <linearGradient id="fbBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F8BBD0"/><stop offset="100%" stop-color="#EC709A"/>
+            </linearGradient>
+          </defs>
+          <path d="M148 166 C188 164 198 182 184 190 C170 198 144 188 140 176 Z" fill="#F48FB1"/>
+          ${arms}
+          <path d="M64 114 C56 158 66 192 110 192 C154 192 164 158 156 114 C150 86 134 72 110 72 C86 72 70 86 64 114 Z" fill="url(#fbBody)"/>
+          <ellipse cx="110" cy="146" rx="34" ry="38" fill="#FFF7FA"/>
+          <circle cx="72" cy="68" r="11" fill="#F48FB1"/>
+          <circle cx="148" cy="68" r="11" fill="#F48FB1"/>
+          <ellipse cx="110" cy="86" rx="44" ry="36" fill="#F8BBD0"/>
+          <ellipse cx="110" cy="94" rx="32" ry="22" fill="#FFF7FA"/>
+          <circle cx="93" cy="85" r="4.8" fill="#4A2C3A"/>
+          <circle cx="127" cy="85" r="4.8" fill="#4A2C3A"/>
+          <ellipse cx="110" cy="90" rx="5.8" ry="4" fill="#6D4357"/>
+          <path d="M103 98 Q110 104 117 98" fill="none" stroke="#6D4357" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function fallbackItemSVG(id) {
+      const map = {
+        sakura:  `<svg width="32" height="32" viewBox="0 0 40 40"><circle cx="20" cy="12" r="6" fill="#F48FB1"/><circle cx="28" cy="18" r="6" fill="#F8BBD0"/><circle cx="25" cy="27" r="6" fill="#F48FB1"/><circle cx="15" cy="27" r="6" fill="#F8BBD0"/><circle cx="12" cy="18" r="6" fill="#F48FB1"/><circle cx="20" cy="20" r="4.5" fill="#FFE082"/></svg>`,
+        crown:   `<svg width="32" height="32" viewBox="0 0 40 40"><path d="M7 28L10 13l6 6 4-8 4 8 6-6 3 15H7z" fill="#FFD166"/></svg>`,
+        glasses: `<svg width="32" height="32" viewBox="0 0 40 40"><circle cx="13" cy="20" r="6.5" fill="none" stroke="#6D4357" stroke-width="2.4"/><circle cx="27" cy="20" r="6.5" fill="none" stroke="#6D4357" stroke-width="2.4"/><path d="M19.5 20h1" stroke="#6D4357" stroke-width="2.4"/></svg>`,
+        ribbon:  `<svg width="32" height="32" viewBox="0 0 40 40"><path d="M20 20L8 12v16l12-8z" fill="#EC709A"/><path d="M20 20l12-8v16l-12-8z" fill="#F48FB1"/><circle cx="20" cy="20" r="4" fill="#E05686"/></svg>`,
+        starpin: `<svg width="32" height="32" viewBox="0 0 40 40"><path d="M20 6l4 9 9.5 1-7 6.5 2 9.5L20 27l-8.5 5 2-9.5-7-6.5L16 15l4-9z" fill="#FFD166"/></svg>`,
+        scarf:   `<svg width="32" height="32" viewBox="0 0 40 40"><rect x="6" y="16" width="28" height="9" rx="4.5" fill="#F48FB1"/><rect x="23" y="21" width="7" height="13" rx="3.5" fill="#F8BBD0"/></svg>`
+      };
+      return map[id] || '';
+    }
+
+    function renderOtterInto(containerId, poseKey) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      const baseHTML = sprites[poseKey]
+        ? `<img class="otter-base-img" src="${sprites[poseKey]}" alt="${poseKey}" />`
+        : fallbackOtterSVG(poseKey);
+
+      const presets = GEAR_PRESETS[poseKey] || GEAR_PRESETS.cheer;
+      let gearHTML = '';
+      state.equipped.forEach(itemId => {
+        const p = presets[itemId];
+        if (!p) return;
+        const style = `left:${p.left}; top:${p.top}; width:${p.width}; transform:translate(-50%,-50%) rotate(${p.rot}deg);`;
+        gearHTML += sprites[itemId]
+          ? `<img class="gear-piece" src="${sprites[itemId]}" style="${style}" alt="${itemId}" />`
+          : `<div class="gear-piece" style="${style} display:flex;justify-content:center;">${fallbackItemSVG(itemId)}</div>`;
+      });
+
+      el.innerHTML = `${baseHTML}<div class="otter-gear-layer">${gearHTML}</div>`;
+    }
+
+    /* =========================================================================
+       5. Web Audio API 効果音＆SVGパーティクル
+    ========================================================================= */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (type === 'tap') {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+          g.gain.setValueAtTime(0.07, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.11);
+        } else if (type === 'sparkle') {
+          [587.33, 783.99, 1046.5].forEach((freq, i) => {
+            const t = now + i * 0.065;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.11, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(t); osc.stop(t + 0.36);
+          });
+        }
+      } catch {}
+    }
+
+    function spawnParticles(x, y, count = 7) {
+      const svgs = [
+        `<svg width="16" height="16" viewBox="0 0 24 24" fill="#EC709A"><path d="M12 20.5s-7.5-4.8-9.2-9.2C1.6 8.1 3.7 5 6.8 5c1.9 0 3.6 1 5.2 2.7C13.6 6 15.3 5 17.2 5c3.1 0 5.2 3.1 4 6.3-1.7 4.4-9.2 9.2-9.2 9.2z"/></svg>`,
+        `<svg width="15" height="15" viewBox="0 0 24 24" fill="#FFD166"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/></svg>`
+      ];
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerHTML = svgs[i % svgs.length];
+        p.style.left = `${x + (Math.random() * 52 - 26)}px`;
+        p.style.top = `${y + (Math.random() * 26 - 13)}px`;
+        p.style.setProperty('--tx', `${Math.random() * 80 - 40}px`);
+        p.style.setProperty('--rot', `${Math.random() * 56 - 28}deg`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 880);
+      }
+    }
+
+    function triggerSquish() {
+      const rig = document.getElementById('hero-rig');
+      if (!rig) return;
+      rig.classList.remove('squish');
+      void rig.offsetWidth;
+      rig.classList.add('squish');
+    }
+
+    /* =========================================================================
+       6. ホーム画面ロジック
+    ========================================================================= */
+    function switchTab(tab) {
+      playTone('tap');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'record') renderRecordView();
+      if (tab === 'room') renderRoomView();
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+      renderSoundIcon();
+      if (state.sound) playTone('tap');
+    }
+
+    function renderSoundIcon() {
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.classList.toggle('muted', !state.sound);
+      btn.innerHTML = state.sound
+        ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`
+        : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>`;
+    }
+
+    function selectHomeDate(key) {
+      playTone('tap');
+      selectedHomeDate = key;
+      renderHomeView();
+    }
+
+    function onOtterTap(e) {
+      playTone('tap');
+      triggerSquish();
+      const rect = document.getElementById('hero-touch').getBoundingClientRect();
+      spawnParticles(e ? e.clientX : rect.left + rect.width / 2, e ? e.clientY : rect.top + rect.height / 2, 6);
+
+      const b = document.getElementById('hero-bubble');
+      b.textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+      b.classList.remove('show');
+      void b.offsetWidth;
+      b.classList.add('show');
+    }
+
+    function toggleAction(actionId, e, targetDate = selectedHomeDate) {
+      const log = getDayLog(targetDate);
+      const next = !log.actions[actionId];
+      log.actions[actionId] = next;
+
+      if (next) {
+        if (!log.rewarded[actionId]) {
+          log.rewarded[actionId] = true;
+          state.shells += 10;
+        }
+        playTone('sparkle');
+        if (e) spawnParticles(e.clientX, e.clientY, 8);
+        if (targetDate === selectedHomeDate) triggerSquish();
+      } else {
+        playTone('tap');
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function toggleSymptom(symId, targetDate = selectedHomeDate) {
+      playTone('tap');
+      const log = getDayLog(targetDate);
+      log.symptoms[symId] = !log.symptoms[symId];
+      saveState();
+      renderAll();
+    }
+
+    function renderHomeView() {
+      document.getElementById('pill-streak').textContent = calcStreak();
+      document.getElementById('pill-shells').textContent = state.shells;
+      renderSoundIcon();
+
+      // 日付ラベル＆今日へ戻るボタン
+      const isToday = selectedHomeDate === todayKey();
+      const [y, m, d] = selectedHomeDate.split('-').map(Number);
+      document.getElementById('home-date-label').textContent = isToday ? '今日' : `${m}月${d}日`;
+      document.getElementById('back-today-btn').classList.toggle('show', !isToday);
+
+      // 週間ハビットバー（月〜日）
+      const labels = ['月', '火', '水', '木', '金', '土', '日'];
+      const now = new Date();
+      const monOffset = (now.getDay() + 6) % 7;
+      const weekEl = document.getElementById('week-grid');
+
+      weekEl.innerHTML = labels.map((lbl, i) => {
+        const key = offsetDateKey(i - monOffset);
+        const dayNum = Number(key.slice(8));
+        const cnt = getActionCount(key);
+        const sym = hasAnySymptom(key);
+        const cls = [
+          cnt === 1 ? 'lv1' : (cnt >= 2 ? 'lv2' : ''),
+          key === selectedHomeDate ? 'selected' : ''
+        ].join(' ');
+
+        const ico = cnt >= 2
+          ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7L12 2z"/></svg>`
+          : cnt === 1
+          ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#EC709A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`
+          : '';
+
+        return `
+          <button class="day-pill tap ${cls}" onclick="selectHomeDate('${key}')">
+            ${sym ? '<span class="sym-dot-mini"></span>' : ''}
+            <span class="day-label">${lbl}</span>
+            <span class="day-num">${dayNum}</span>
+            <div class="day-icon">${ico}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 選択日のラッコポーズ連動（0: relax / 1: cheer / 2: yay）
+      const count = getActionCount(selectedHomeDate);
+      const pose = count >= 2 ? 'yay' : (count === 1 ? 'cheer' : 'relax');
+      renderOtterInto('hero-otter-stage', pose);
+
+      // 「やったこと」＆「症状」ボタン状態
+      const log = getDayLog(selectedHomeDate);
+      document.getElementById('btn-stretch').classList.toggle('active', log.actions.stretch);
+      document.getElementById('btn-roller').classList.toggle('active', log.actions.roller);
+      SYMPTOM_DEFS.forEach(s => {
+        document.getElementById(`sym-${s.id}`).classList.toggle('active', log.symptoms[s.id]);
+      });
+    }
+
+    /* =========================================================================
+       7. きろく画面（カレンダー＆月間内訳）
+    ========================================================================= */
+    function shiftCalMonth(delta) {
+      playTone('tap');
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderRecordView();
+    }
+
+    function selectCalDate(key) {
+      playTone('tap');
+      selectedCalDate = key;
+      renderRecordView();
+    }
+
+    function renderRecordView() {
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      let monthDays = 0, totalCare = 0;
+      const actCounts = { stretch: 0, roller: 0 };
+      const symCounts = { headache: 0, shoulder: 0, neck: 0, nausea: 0 };
+
+      Object.entries(state.logs).forEach(([k, log]) => {
+        const c = (log.actions.stretch ? 1 : 0) + (log.actions.roller ? 1 : 0);
+        totalCare += c;
+        if (k.startsWith(monthPrefix)) {
+          if (c > 0) monthDays++;
+          if (log.actions.stretch) actCounts.stretch++;
+          if (log.actions.roller) actCounts.roller++;
+          SYMPTOM_DEFS.forEach(s => { if (log.symptoms[s.id]) symCounts[s.id]++; });
+        }
+      });
+
+      document.getElementById('rec-streak').textContent = calcStreak();
+      document.getElementById('rec-month-days').textContent = monthDays;
+      document.getElementById('rec-total').textContent = totalCare;
+      document.getElementById('cal-month-label').textContent = `${calYear}年${calMonth + 1}月`;
+
+      // 月間カレンダー描画
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startBlank = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      let cells = '';
+
+      for (let i = 0; i < startBlank; i++) cells += `<div class="cal-cell empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cnt = getActionCount(key);
+        const sym = hasAnySymptom(key);
+        const cls = [
+          cnt === 1 ? 'lv1' : (cnt >= 2 ? 'lv2' : ''),
+          key === selectedCalDate ? 'selected' : ''
+        ].join(' ');
+        const dots = cnt === 2
+          ? `<span class="cal-dot"></span><span class="cal-dot"></span>`
+          : cnt === 1 ? `<span class="cal-dot"></span>` : '';
+
+        cells += `
+          <button class="cal-cell tap ${cls}" onclick="selectCalDate('${key}')">
+            ${sym ? '<span class="cal-sym-dot"></span>' : ''}
+            <span>${d}</span>
+            <div class="cal-dots">${dots}</div>
+          </button>
+        `;
+      }
+      document.getElementById('cal-grid').innerHTML = cells;
+
+      // 選択日コンパクト編集
+      const [, sm, sd] = selectedCalDate.split('-').map(Number);
+      document.getElementById('cal-selected-label').textContent = `${sm}月${sd}日`;
+      const selLog = getDayLog(selectedCalDate);
+
+      document.getElementById('cal-editor-actions').innerHTML = ACTION_DEFS.map(a => `
+        <button class="mini-chip tap ${selLog.actions[a.id] ? 'act-on' : ''}" onclick="toggleAction('${a.id}', event, '${selectedCalDate}')">${a.label}</button>
+      `).join('');
+
+      document.getElementById('cal-editor-symptoms').innerHTML = SYMPTOM_DEFS.map(s => `
+        <button class="mini-chip tap ${selLog.symptoms[s.id] ? 'sym-on' : ''}" onclick="toggleSymptom('${s.id}', '${selectedCalDate}')">${s.label}</button>
+      `).join('');
+
+      // 今月の内訳横バー
+      const maxAct = Math.max(1, actCounts.stretch, actCounts.roller);
+      document.getElementById('bars-actions').innerHTML = ACTION_DEFS.map(a => `
+        <div class="bar-row">
+          <span class="bar-label">${a.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(actCounts[a.id] / maxAct) * 100}%"></div></div>
+          <span class="bar-val">${actCounts[a.id]}</span>
+        </div>
+      `).join('');
+
+      const maxSym = Math.max(1, ...Object.values(symCounts));
+      document.getElementById('bars-symptoms').innerHTML = SYMPTOM_DEFS.map(s => `
+        <div class="bar-row">
+          <span class="bar-label">${s.label}</span>
+          <div class="bar-track"><div class="bar-fill sym" style="width:${(symCounts[s.id] / maxSym) * 100}%"></div></div>
+          <span class="bar-val">${symCounts[s.id]}</span>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       8. へや画面（きせかえ）
+    ========================================================================= */
+    function setRoomPose(pose) {
+      playTone('tap');
+      roomPose = pose;
+      renderRoomView();
+    }
+
+    function renderRoomView() {
+      document.getElementById('room-shells').textContent = state.shells;
+      renderOtterInto('room-otter-stage', roomPose);
+
+      document.querySelectorAll('.pose-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pose === roomPose);
+      });
+
+      document.getElementById('room-items').innerHTML = ITEMS.map(item => {
+        const owned = state.owned.includes(item.id);
+        const equipped = state.equipped.includes(item.id);
+        const thumb = sprites[item.id] ? `<img src="${sprites[item.id]}" alt="${item.name}" />` : fallbackItemSVG(item.id);
+        const tagCls = equipped ? 'equipped' : (owned ? 'owned' : '');
+        const tagTxt = equipped ? '装備中' : (owned ? '装備' : `${item.price}`);
+        return `
+          <button class="card item-card tap ${equipped ? 'equipped' : ''}" onclick="toggleItem('${item.id}', event)">
+            <div class="item-thumb">${thumb}</div>
+            <span class="item-name">${item.name}</span>
+            <span class="item-tag ${tagCls}">${tagTxt}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleItem(id, e) {
+      const item = ITEMS.find(x => x.id === id);
+      if (!item) return;
+
+      if (state.owned.includes(id)) {
+        playTone('tap');
+        const idx = state.equipped.indexOf(id);
+        if (idx >= 0) state.equipped.splice(idx, 1);
+        else state.equipped.push(id);
+      } else {
+        if (state.shells < item.price) return;
+        playTone('sparkle');
+        if (e) spawnParticles(e.clientX, e.clientY, 8);
+        state.shells -= item.price;
+        state.owned.push(id);
+        state.equipped.push(id);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHomeView();
+      if (document.getElementById('view-record').classList.contains('active')) renderRecordView();
+      if (document.getElementById('view-room').classList.contains('active')) renderRoomView();
+    }
+
+    /* =========================================================================
+       9. 初期化
+    ========================================================================= */
+    window.onload = () => {
+      renderAll();
+      initSpriteSheet();
+    };
+  </script>
+</body>
+</html>
