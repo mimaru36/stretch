@@ -198,17 +198,17 @@
     .week-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
     .day-pill {
       position: relative;
       border-radius: 18px;
-      padding: 9px 4px;
+      padding: 8px 3px 7px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--muted);
       transition: all 0.22s ease;
     }
@@ -229,19 +229,32 @@
       box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 4.5px #EC709A, 0 10px 20px -6px rgba(236, 112, 154, 0.45);
     }
     .day-label { font-size: 10px; font-weight: 700; opacity: 0.85; }
-    .day-num { font-size: 12px; font-weight: 800; }
+    .day-num { font-size: 12px; font-weight: 800; line-height: 1.1; }
     .day-icon {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.32);
+      margin-top: 1px;
     }
-    .day-pill:not(.lv1):not(.lv2) .day-icon {
-      background: var(--pink-100);
-      opacity: 0.55;
+    .day-icon img,
+    .day-icon svg {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(74, 44, 58, 0.14));
+    }
+    .day-icon.pop-bounce {
+      animation: facePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .wait-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--pink-200);
+      opacity: 0.7;
     }
     .sym-dot-mini {
       position: absolute;
@@ -530,37 +543,46 @@
     }
     .cal-cell {
       position: relative;
-      aspect-ratio: 1;
+      aspect-ratio: 0.86;
       border-radius: 14px;
       background: var(--pink-50);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 12px;
+      gap: 2px;
+      padding: 4px 2px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--ink);
       transition: all 0.18s ease;
     }
     .cal-cell.empty { background: transparent; pointer-events: none; }
-    .cal-cell.lv1 { background: #F8BBD0; color: var(--ink); }
+    .cal-cell.lv1 { background: #FCE4EC; color: var(--ink); }
     .cal-cell.lv2 { background: var(--grad-pink); color: #FFFFFF; box-shadow: 0 4px 12px -4px rgba(236, 112, 154, 0.5); }
     .cal-cell.selected { box-shadow: 0 0 0 2px #EC709A; }
     .cal-cell.lv2.selected { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #EC709A; }
-    .cal-dots {
+    .cal-face {
+      width: 24px;
+      height: 24px;
       display: flex;
       align-items: center;
-      gap: 3px;
-      height: 5px;
+      justify-content: center;
     }
-    .cal-dot {
-      width: 4px;
-      height: 4px;
+    .cal-face img,
+    .cal-face svg {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+    }
+    .cal-wait-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--pink-200);
+      opacity: 0.7;
     }
-    .cal-cell:not(.lv2) .cal-dot { background: var(--pink-400); }
     .cal-sym-dot {
       position: absolute;
       top: 4px;
@@ -747,6 +769,11 @@
       30% { transform: scale(1.1, 0.9); }
       60% { transform: scale(0.94, 1.07) translateY(-8px); }
       100% { transform: scale(1, 1); }
+    }
+    @keyframes facePop {
+      0% { transform: scale(0.45); opacity: 0.4; }
+      55% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
     @keyframes bubblePop {
       0% { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
@@ -954,13 +981,6 @@
           <div id="cal-grid" class="cal-grid"></div>
         </div>
 
-        <!-- 選択日のコンパクト編集カード -->
-        <div class="card day-editor">
-          <span id="cal-selected-label" class="section-title">12月13日</span>
-          <div id="cal-editor-actions" class="editor-row"></div>
-          <div id="cal-editor-symptoms" class="editor-row"></div>
-        </div>
-
         <!-- 今月の内訳バーグラフ -->
         <div class="card bars-card">
           <span class="section-title">今月のケア</span>
@@ -1034,17 +1054,17 @@
     ];
 
     const SPRITE_RECTS = {
-      relax:   { x: 0.02, y: 0.05, w: 0.41, h: 0.41 },
-      cheer:   { x: 0.42, y: 0.05, w: 0.30, h: 0.61 },
-      yay:     { x: 0.70, y: 0.05, w: 0.28, h: 0.63 },
-      angry:   { x: 0.03, y: 0.50, w: 0.17, h: 0.20 },
-      smirk:   { x: 0.20, y: 0.50, w: 0.17, h: 0.20 },
-      sakura:  { x: 0.08, y: 0.71, w: 0.12, h: 0.25 },
-      crown:   { x: 0.22, y: 0.71, w: 0.10, h: 0.25 },
-      glasses: { x: 0.35, y: 0.71, w: 0.15, h: 0.25 },
-      ribbon:  { x: 0.54, y: 0.71, w: 0.12, h: 0.25 },
-      starpin: { x: 0.70, y: 0.71, w: 0.10, h: 0.25 },
-      scarf:   { x: 0.81, y: 0.71, w: 0.16, h: 0.25 }
+      relax:       { x: 0.04,  y: 0.08, w: 0.39,  h: 0.36 },
+      cheer:       { x: 0.42,  y: 0.07, w: 0.30,  h: 0.59 },
+      yay:         { x: 0.70,  y: 0.07, w: 0.26,  h: 0.62 },
+      face_grumpy: { x: 0.04,  y: 0.49, w: 0.165, h: 0.21 },
+      face_smug:   { x: 0.205, y: 0.49, w: 0.165, h: 0.21 },
+      sakura:      { x: 0.09,  y: 0.75, w: 0.10,  h: 0.15 },
+      crown:       { x: 0.23,  y: 0.73, w: 0.08,  h: 0.11 },
+      glasses:     { x: 0.36,  y: 0.80, w: 0.13,  h: 0.12 },
+      ribbon:      { x: 0.56,  y: 0.75, w: 0.09,  h: 0.13 },
+      starpin:     { x: 0.71,  y: 0.79, w: 0.07,  h: 0.10 },
+      scarf:       { x: 0.81,  y: 0.75, w: 0.14,  h: 0.17 }
     };
 
     const GEAR_PRESETS = {
@@ -1112,9 +1132,9 @@
     let state = loadState();
     let sprites = {};
     let selectedHomeDate = todayKey();
+    let justPoppedDate = null;
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
-    let selectedCalDate = todayKey();
     let roomPose = 'cheer';
 
     function loadState() {
@@ -1354,6 +1374,47 @@
       return map[id] || '';
     }
 
+    function fallbackFaceSVG(type) {
+      if (type === 'face_smug') {
+        return `
+          <svg viewBox="0 0 64 64" aria-label="どや顔">
+            <circle cx="13" cy="22" r="7" fill="#F48FB1"/>
+            <circle cx="51" cy="22" r="7" fill="#F48FB1"/>
+            <ellipse cx="32" cy="34" rx="24" ry="20" fill="#F8BBD0"/>
+            <ellipse cx="32" cy="39" rx="18" ry="13" fill="#FFF7FA"/>
+            <ellipse cx="17" cy="37" rx="4" ry="2.4" fill="#F48FB1" opacity="0.55"/>
+            <ellipse cx="47" cy="37" rx="4" ry="2.4" fill="#F48FB1" opacity="0.55"/>
+            <path d="M20 27 L27 29" stroke="#6D4357" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M37 28 Q41 25 45 27" fill="none" stroke="#6D4357" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="23.5" cy="32" rx="3.4" ry="2.3" fill="#4A2C3A"/>
+            <ellipse cx="40.5" cy="32" rx="3.4" ry="2.3" fill="#4A2C3A"/>
+            <ellipse cx="32" cy="36" rx="4.2" ry="3" fill="#6D4357"/>
+            <path d="M25 42 Q32 47 39 41" fill="none" stroke="#6D4357" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 64 64" aria-label="むっとした顔">
+          <circle cx="13" cy="22" r="7" fill="#F48FB1"/>
+          <circle cx="51" cy="22" r="7" fill="#F48FB1"/>
+          <ellipse cx="32" cy="34" rx="24" ry="20" fill="#F8BBD0"/>
+          <ellipse cx="32" cy="39" rx="18" ry="13" fill="#FFF7FA"/>
+          <path d="M19 26 L27 30" stroke="#6D4357" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M45 26 L37 30" stroke="#6D4357" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="23.5" cy="33" r="2.8" fill="#4A2C3A"/>
+          <circle cx="40.5" cy="33" r="2.8" fill="#4A2C3A"/>
+          <ellipse cx="32" cy="37" rx="4" ry="2.8" fill="#6D4357"/>
+          <path d="M27 44 Q32 40 37 44" fill="none" stroke="#6D4357" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function getFaceMarkup(type) {
+      return sprites[type]
+        ? `<img src="${sprites[type]}" alt="${type}" />`
+        : fallbackFaceSVG(type);
+    }
+
     function renderOtterInto(containerId, poseKey) {
       const el = document.getElementById(containerId);
       if (!el) return;
@@ -1492,19 +1553,19 @@
       log.actions[actionId] = next;
 
       if (next) {
-        if (!log.rewarded[actionId]) {
-          log.rewarded[actionId] = true;
-          state.shells += 10;
-        }
+        state.shells += 10;
+        justPoppedDate = targetDate;
         playTone('sparkle');
         if (e) spawnParticles(e.clientX, e.clientY, 8);
         if (targetDate === selectedHomeDate) triggerSquish();
       } else {
+        state.shells = Math.max(0, state.shells - 10);
         playTone('tap');
       }
 
       saveState();
       renderAll();
+      justPoppedDate = null;
     }
 
     function toggleSymptom(symId, targetDate = selectedHomeDate) {
@@ -1520,21 +1581,18 @@
       document.getElementById('pill-shells').textContent = state.shells;
       renderSoundIcon();
 
-      // 日付ラベル＆今日へ戻るボタン
-      const isToday = selectedHomeDate === todayKey();
-      const [y, m, d] = selectedHomeDate.split('-').map(Number);
-      document.getElementById('home-date-label').textContent = isToday ? '今日' : `${m}月${d}日`;
-      document.getElementById('back-today-btn').classList.toggle('show', !isToday);
-
-      // 週間ハビットバー（月〜日）
-      const labels = ['月', '火', '水', '木', '金', '土', '日'];
-      const now = new Date();
-      const monOffset = (now.getDay() + 6) % 7;
+      // 週間ハビットバー（直近7日間：6日前〜今日）
+      const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
+      const today = todayKey();
       const weekEl = document.getElementById('week-grid');
 
-      weekEl.innerHTML = labels.map((lbl, i) => {
-        const key = offsetDateKey(i - monOffset);
-        const dayNum = Number(key.slice(8));
+      weekEl.innerHTML = Array.from({ length: 7 }, (_, i) => {
+        const offset = i - 6;
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        const key = formatDateKey(d);
+        const lbl = dayNames[d.getDay()];
+        const dayNum = d.getDate();
         const cnt = getActionCount(key);
         const sym = hasAnySymptom(key);
         const cls = [
@@ -1542,18 +1600,21 @@
           key === selectedHomeDate ? 'selected' : ''
         ].join(' ');
 
-        const ico = cnt >= 2
-          ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7L12 2z"/></svg>`
-          : cnt === 1
-          ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#EC709A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`
-          : '';
+        let faceHTML = `<span class="wait-dot"></span>`;
+        if (cnt > 0) {
+          faceHTML = getFaceMarkup('face_smug');
+        } else if (key < today) {
+          faceHTML = getFaceMarkup('face_grumpy');
+        }
+
+        const popCls = (justPoppedDate === key && cnt > 0) ? 'pop-bounce' : '';
 
         return `
           <button class="day-pill tap ${cls}" onclick="selectHomeDate('${key}')">
             ${sym ? '<span class="sym-dot-mini"></span>' : ''}
             <span class="day-label">${lbl}</span>
             <span class="day-num">${dayNum}</span>
-            <div class="day-icon">${ico}</div>
+            <div class="day-icon ${popCls}">${faceHTML}</div>
           </button>
         `;
       }).join('');
@@ -1585,12 +1646,14 @@
 
     function selectCalDate(key) {
       playTone('tap');
-      selectedCalDate = key;
-      renderRecordView();
+      selectedHomeDate = key;
+      switchTab('home');
+      renderHomeView();
     }
 
     function renderRecordView() {
       const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      const today = todayKey();
       let monthDays = 0, totalCare = 0;
       const actCounts = { stretch: 0, roller: 0 };
       const symCounts = { headache: 0, shoulder: 0, neck: 0, nausea: 0 };
@@ -1611,7 +1674,7 @@
       document.getElementById('rec-total').textContent = totalCare;
       document.getElementById('cal-month-label').textContent = `${calYear}年${calMonth + 1}月`;
 
-      // 月間カレンダー描画
+      // 月間カレンダー描画（どや顔・むっとした顔表示）
       const firstDay = new Date(calYear, calMonth, 1);
       const startBlank = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
@@ -1624,34 +1687,27 @@
         const sym = hasAnySymptom(key);
         const cls = [
           cnt === 1 ? 'lv1' : (cnt >= 2 ? 'lv2' : ''),
-          key === selectedCalDate ? 'selected' : ''
+          key === selectedHomeDate ? 'selected' : ''
         ].join(' ');
-        const dots = cnt === 2
-          ? `<span class="cal-dot"></span><span class="cal-dot"></span>`
-          : cnt === 1 ? `<span class="cal-dot"></span>` : '';
+
+        let calFaceHTML = '';
+        if (cnt > 0) {
+          calFaceHTML = getFaceMarkup('face_smug');
+        } else if (key < today) {
+          calFaceHTML = getFaceMarkup('face_grumpy');
+        } else if (key === today) {
+          calFaceHTML = `<span class="cal-wait-dot"></span>`;
+        }
 
         cells += `
           <button class="cal-cell tap ${cls}" onclick="selectCalDate('${key}')">
             ${sym ? '<span class="cal-sym-dot"></span>' : ''}
             <span>${d}</span>
-            <div class="cal-dots">${dots}</div>
+            <div class="cal-face">${calFaceHTML}</div>
           </button>
         `;
       }
       document.getElementById('cal-grid').innerHTML = cells;
-
-      // 選択日コンパクト編集
-      const [, sm, sd] = selectedCalDate.split('-').map(Number);
-      document.getElementById('cal-selected-label').textContent = `${sm}月${sd}日`;
-      const selLog = getDayLog(selectedCalDate);
-
-      document.getElementById('cal-editor-actions').innerHTML = ACTION_DEFS.map(a => `
-        <button class="mini-chip tap ${selLog.actions[a.id] ? 'act-on' : ''}" onclick="toggleAction('${a.id}', event, '${selectedCalDate}')">${a.label}</button>
-      `).join('');
-
-      document.getElementById('cal-editor-symptoms').innerHTML = SYMPTOM_DEFS.map(s => `
-        <button class="mini-chip tap ${selLog.symptoms[s.id] ? 'sym-on' : ''}" onclick="toggleSymptom('${s.id}', '${selectedCalDate}')">${s.label}</button>
-      `).join('');
 
       // 今月の内訳横バー
       const maxAct = Math.max(1, actCounts.stretch, actCounts.roller);
