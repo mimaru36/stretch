@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#FCE4EC" />
-  <title>おっとっとストレッチ</title>
+  <title>こあらく</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -18,7 +18,6 @@
       --pink-300: #F48FB1;
       --pink-400: #EC709A;
       --pink-500: #E05686;
-      --coral-400: #F28B82;
       --lav-400: #B685B8;
       --ink: #4A2C3A;
       --muted: #9E7889;
@@ -28,9 +27,9 @@
       --shadow-chip: 0 8px 18px -6px rgba(182, 133, 184, 0.35);
       --grad-bg: linear-gradient(180deg, #FFF7FA 0%, #FCE4EC 100%);
       --grad-pink: linear-gradient(135deg, #EC709A 0%, #F48FB1 100%);
-      --grad-coral: linear-gradient(135deg, #F07B93 0%, #F6A09A 100%);
       --grad-symptom: linear-gradient(135deg, #D98BB5 0%, #EC99B3 100%);
       --grad-soft: linear-gradient(135deg, #FCE4EC 0%, #FFF2F6 100%);
+      --grad-calm: linear-gradient(135deg, #F3A6BE 0%, #D99AC5 100%);
       --radius-xl: 26px;
       --radius-lg: 22px;
       --radius-md: 16px;
@@ -197,13 +196,15 @@
 
     .week-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
     }
     .day-pill {
       position: relative;
-      border-radius: 18px;
-      padding: 8px 3px 7px;
+      width: 100%;
+      min-width: 0;
+      border-radius: 16px;
+      padding: 8px 2px 7px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -231,8 +232,8 @@
     .day-label { font-size: 10px; font-weight: 700; opacity: 0.85; }
     .day-num { font-size: 12px; font-weight: 800; line-height: 1.1; }
     .day-icon {
-      width: 36px;
-      height: 36px;
+      width: 30px;
+      height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -240,8 +241,8 @@
     }
     .day-icon img,
     .day-icon svg {
-      width: 36px;
-      height: 36px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 2px 4px rgba(74, 44, 58, 0.14));
@@ -267,45 +268,85 @@
     }
     .day-pill.lv2 .sym-dot-mini { background: #FFF2F6; }
 
-    /* ラッコステージ */
+    /* ===================================================
+       コアラステージ＆ランダム背景小物
+    =================================================== */
     .hero-stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 0;
+      padding: 8px 0 4px;
+      min-height: 214px;
     }
-    .otter-touch-area {
+    .bg-props-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .bg-prop {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 14px rgba(236, 112, 154, 0.22));
+      animation: propFloat var(--dur, 4.4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .bg-prop img,
+    .bg-prop svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .prop-slot-0 { left: 10px;  top: 18px;  width: 58px; height: 58px; }
+    .prop-slot-1 { right: 12px; top: 14px;  width: 62px; height: 62px; }
+    .prop-slot-2 { left: 16px;  bottom: 14px; width: 54px; height: 54px; }
+    .prop-slot-3 { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+
+    .koala-touch-area {
       position: relative;
-      width: 224px;
+      z-index: 2;
+      width: 216px;
       height: 196px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-    .otter-glow {
+    .koala-glow {
       position: absolute;
-      width: 180px;
-      height: 180px;
+      width: 184px;
+      height: 184px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 72%);
       pointer-events: none;
     }
-    .otter-rig {
+    .koala-rig {
       position: relative;
       width: 192px;
       height: 192px;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: floatSoft 3.6s ease-in-out infinite;
+      animation: floatSoft 3.8s ease-in-out infinite;
     }
-    .otter-rig.squish {
+    .koala-rig.pose-sleep {
+      animation: breatheSleep 4.2s ease-in-out infinite;
+    }
+    .koala-rig.pose-happy {
+      animation: happyBounce 2.4s ease-in-out infinite;
+    }
+    .koala-rig.squish {
       animation: squishPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .otter-sprite-box {
+    .koala-sprite-box {
       position: relative;
       width: 100%;
       height: 100%;
@@ -313,23 +354,27 @@
       align-items: center;
       justify-content: center;
     }
-    .otter-base-img {
+    .koala-base-img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       filter: drop-shadow(0 12px 18px rgba(236, 112, 154, 0.22));
       pointer-events: none;
     }
-    .otter-gear-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-    .gear-piece {
-      position: absolute;
-      transform-origin: center center;
-      pointer-events: none;
-      filter: drop-shadow(0 3px 6px rgba(74, 44, 58, 0.16));
+
+    /* ステータスチップ（すやすや / おきた / ごきげん） */
+    .mood-pill {
+      position: relative;
+      z-index: 3;
+      margin-top: -6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 14px -4px rgba(236, 112, 154, 0.22);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-500);
+      letter-spacing: 0.04em;
     }
 
     /* タップ吹き出し */
@@ -500,15 +545,17 @@
 
     /* 月間カレンダー */
     .cal-card {
-      padding: 16px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      overflow: hidden;
     }
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 0 4px;
     }
     .cal-month {
       font-size: 15px;
@@ -530,7 +577,8 @@
     }
     .cal-weekdays {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
       text-align: center;
       font-size: 10px;
       font-weight: 800;
@@ -538,22 +586,25 @@
     }
     .cal-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
     }
     .cal-cell {
       position: relative;
-      aspect-ratio: 0.86;
-      border-radius: 14px;
+      width: 100%;
+      min-width: 0;
+      height: 50px;
+      border-radius: 12px;
       background: var(--pink-50);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 4px 2px;
+      padding: 4px 1px;
       font-size: 11px;
       font-weight: 800;
+      line-height: 1.1;
       color: var(--ink);
       transition: all 0.18s ease;
     }
@@ -563,16 +614,16 @@
     .cal-cell.selected { box-shadow: 0 0 0 2px #EC709A; }
     .cal-cell.lv2.selected { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #EC709A; }
     .cal-face {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .cal-face img,
     .cal-face svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       object-fit: contain;
       display: block;
     }
@@ -593,38 +644,6 @@
       background: var(--lav-400);
     }
     .cal-cell.lv2 .cal-sym-dot { background: #FFF2F6; }
-
-    /* カレンダー下の選択日エディタ */
-    .day-editor {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .editor-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .mini-chip {
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--pink-50);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      transition: all 0.18s ease;
-    }
-    .mini-chip.act-on {
-      background: var(--grad-pink);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px -4px rgba(236, 112, 154, 0.45);
-    }
-    .mini-chip.sym-on {
-      background: var(--grad-symptom);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px -4px rgba(182, 133, 184, 0.45);
-    }
 
     /* 今月の内訳横バーグラフ */
     .bars-card {
@@ -656,72 +675,157 @@
     .bar-val { font-size: 12px; font-weight: 800; text-align: right; color: var(--muted); }
 
     /* ===================================================
-       へや画面
+       アドバイス画面（肩の固さ別ワンポイント）
     =================================================== */
-    .room-preview {
-      padding: 18px 16px 16px;
+    .stiff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stiff-btn {
+      padding: 12px 4px;
+      border-radius: var(--radius-md);
+      background: var(--pink-50);
+      color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .pose-tabs {
-      display: flex;
-      gap: 8px;
-      background: var(--pink-50);
-      padding: 5px;
-      border-radius: var(--radius-pill);
-    }
-    .pose-tab {
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      transition: all 0.2s ease;
-    }
-    .pose-tab.active {
+    .stiff-btn.active {
       background: var(--grad-pink);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px -4px rgba(236, 112, 154, 0.45);
+      box-shadow: var(--shadow-btn);
+      transform: translateY(-2px);
     }
-
-    .items-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .item-card {
-      padding: 14px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      border: 2px solid transparent;
-    }
-    .item-card.equipped { border-color: var(--pink-400); }
-    .item-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: var(--grad-soft);
+    .stiff-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--pink-400);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
-    .item-thumb img { width: 38px; height: 38px; object-fit: contain; }
-    .item-name { font-size: 11px; font-weight: 800; }
-    .item-tag {
+    .stiff-btn.active .stiff-ico {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+    .stiff-label {
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ワンポイントヒーローカード */
+    .advice-hero {
+      padding: 18px;
+      border-radius: var(--radius-xl);
+      background: var(--grad-pink);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .advice-hero.gentle {
+      background: var(--grad-calm);
+    }
+    .advice-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .advice-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.24);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .advice-headline {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .advice-point {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.94;
+      line-height: 1.5;
+    }
+    .sym-sync-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sym-sync-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.22);
       font-size: 10px;
       font-weight: 800;
-      padding: 3px 10px;
+    }
+
+    /* おすすめメニューカードリスト */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-card {
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .menu-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: var(--grad-soft);
+      color: var(--pink-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .menu-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .menu-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .menu-cue {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .menu-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .menu-badge {
+      padding: 3px 9px;
       border-radius: var(--radius-pill);
       background: var(--pink-50);
-      color: var(--muted);
+      color: var(--pink-500);
+      font-size: 10px;
+      font-weight: 800;
     }
-    .item-tag.owned { background: var(--pink-100); color: var(--pink-400); }
-    .item-tag.equipped { background: var(--grad-pink); color: #FFFFFF; }
 
     /* ボトムナビ（3タブ） */
     .bottom-nav {
@@ -762,7 +866,20 @@
     /* アニメーション */
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes breatheSleep {
+      0%, 100% { transform: scale(1, 1) translateY(0px); }
+      50% { transform: scale(1.03, 0.97) translateY(2px); }
+    }
+    @keyframes happyBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-10px) rotate(-2deg); }
+      70% { transform: translateY(-4px) rotate(2deg); }
+    }
+    @keyframes propFloat {
+      0%, 100% { transform: translateY(0px) rotate(var(--r0, -4deg)); }
+      50% { transform: translateY(-7px) rotate(var(--r1, 4deg)); }
     }
     @keyframes squishPop {
       0% { transform: scale(1, 1); }
@@ -801,7 +918,7 @@
       <section id="view-home" class="view active">
         <header class="top-bar">
           <div class="title-group">
-            <h1 class="app-title">おっとっと</h1>
+            <h1 class="app-title">こあらく</h1>
             <div class="pill streak-pill">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12.8 2.4c.3 2.5-.9 4.5-2.6 6.1-1.6 1.5-2.7 3.2-2.7 5.3 0 2.5 2 4.6 4.5 4.6s4.5-2.1 4.5-4.6c0-1.3-.5-2.5-1.3-3.5.1 1.3-.5 2.3-1.4 2.8.5-2.2-.1-4.8-1-6.9-.1-.3-.2-.6 0-.8z"/>
@@ -811,12 +928,12 @@
           </div>
 
           <div class="pill-group">
-            <div class="pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="#F48FB1">
-                <path d="M12 4C6.8 4 3 8.1 3 13.2c0 2.6 1.6 4.8 4.2 5.4l1.1 1.4h7.4l1.1-1.4c2.6-.6 4.2-2.8 4.2-5.4C21 8.1 17.2 4 12 4z"/>
+            <button class="icon-btn tap" onclick="shuffleBackgroundProps(true)" aria-label="小物を変える">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/>
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
               </svg>
-              <span id="pill-shells">0</span>
-            </div>
+            </button>
             <button id="sound-toggle-btn" class="icon-btn tap" onclick="toggleSound()" aria-label="サウンド"></button>
           </div>
         </header>
@@ -835,15 +952,17 @@
           <div id="week-grid" class="week-grid"></div>
         </div>
 
-        <!-- ラッコステージ -->
+        <!-- コアラステージ＆ランダム背景小物 -->
         <div class="hero-stage">
+          <div id="bg-props-layer" class="bg-props-layer"></div>
           <div id="hero-bubble" class="bubble"></div>
-          <div id="hero-touch" class="otter-touch-area" onclick="onOtterTap(event)">
-            <div class="otter-glow"></div>
-            <div id="hero-rig" class="otter-rig">
-              <div id="hero-otter-stage" class="otter-sprite-box"></div>
+          <div id="hero-touch" class="koala-touch-area" onclick="onKoalaTap(event)">
+            <div class="koala-glow"></div>
+            <div id="hero-rig" class="koala-rig">
+              <div id="hero-koala-stage" class="koala-sprite-box"></div>
             </div>
           </div>
+          <div id="hero-mood-pill" class="mood-pill">すやすや</div>
         </div>
 
         <!-- 「やったこと」独立カード -->
@@ -981,7 +1100,7 @@
           <div id="cal-grid" class="cal-grid"></div>
         </div>
 
-        <!-- 今月の内訳バーグラフ -->
+        <!-- 今月の内訳横バーグラフ -->
         <div class="card bars-card">
           <span class="section-title">今月のケア</span>
           <div id="bars-actions" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -991,31 +1110,24 @@
       </section>
 
       <!-- ===================================================
-           3. へや画面
+           3. アドバイス画面（肩の固さ別ワンポイント）
       =================================================== -->
-      <section id="view-room" class="view">
+      <section id="view-advice" class="view">
         <header class="top-bar">
-          <h1 class="app-title">へや</h1>
-          <div class="pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#F48FB1">
-              <path d="M12 4C6.8 4 3 8.1 3 13.2c0 2.6 1.6 4.8 4.2 5.4l1.1 1.4h7.4l1.1-1.4c2.6-.6 4.2-2.8 4.2-5.4C21 8.1 17.2 4 12 4z"/>
-            </svg>
-            <span id="room-shells">0</span>
-          </div>
+          <h1 class="app-title">アドバイス</h1>
         </header>
 
-        <div class="card room-preview">
-          <div class="otter-rig" style="width:180px; height:180px;">
-            <div id="room-otter-stage" class="otter-sprite-box"></div>
-          </div>
-          <div class="pose-tabs">
-            <button class="pose-tab tap" data-pose="relax" onclick="setRoomPose('relax')">リラックス</button>
-            <button class="pose-tab tap" data-pose="cheer" onclick="setRoomPose('cheer')">応援</button>
-            <button class="pose-tab tap" data-pose="yay" onclick="setRoomPose('yay')">バンザイ</button>
-          </div>
+        <!-- 肩の固さセレクター -->
+        <div class="card section-card">
+          <span class="section-title">今の肩の固さ</span>
+          <div id="stiff-grid" class="stiff-grid"></div>
         </div>
 
-        <div id="room-items" class="items-grid"></div>
+        <!-- 今日のワンポイントヒーロー -->
+        <div id="advice-hero" class="advice-hero"></div>
+
+        <!-- おすすめメニュー -->
+        <div id="advice-menus" class="menu-list"></div>
       </section>
     </main>
 
@@ -1035,64 +1147,58 @@
         </svg>
         <span>きろく</span>
       </button>
-      <button class="nav-btn tap" data-tab="room" onclick="switchTab('room')">
+      <button class="nav-btn tap" data-tab="advice" onclick="switchTab('advice')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3l2.2 4.9 5.3.6-4 3.6 1.1 5.2L12 14.7 7.4 17.3l1.1-5.2-4-3.6 5.3-.6L12 3z"/>
+          <path d="M12 2a7 7 0 0 0-4 12.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26A7 7 0 0 0 12 2zm-2 19a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1h-4v1z"/>
         </svg>
-        <span>へや</span>
+        <span>アドバイス</span>
       </button>
     </nav>
   </div>
 
   <script>
     /* =========================================================================
-       1. スプライトシート設定（GitHub直接配置用・自動読み込み）
+       1. アセット設定（GitHubにPNGを直接配置するだけで自動読み込み）
+       ※ 1枚のスプライトシート（3394.png / koala_sheet.png）から全11パーツを切り出します
     ========================================================================= */
-    const SPRITE_PATHS = [
-      './otter_sheet.png',
-      './Gemini_Generated_Image_d64ap3d64ap3d64a.png'
+    const SPRITE_SHEET_CANDIDATES = ['./3394.png', './koala_sheet.png'];
+
+    // コアラ3ポーズ＋顔アイコン2種の切り出し座標（3394.png基準）
+    const SPRITE_RECTS = {
+      sleep:       { x: 0.06,  y: 0.05,  w: 0.29, h: 0.46  }, // 左上：木の上で寝ているコアラ
+      awake:       { x: 0.38,  y: 0.06,  w: 0.25, h: 0.44  }, // 中央上：目をこすって起きたコアラ
+      happy:       { x: 0.66,  y: 0.03,  w: 0.29, h: 0.50  }, // 右上：紙吹雪で喜ぶコアラ
+      face_grumpy: { x: 0.23,  y: 0.515, w: 0.25, h: 0.235 }, // 中段左：できなかった日（すやすや顔）
+      face_smug:   { x: 0.52,  y: 0.515, w: 0.25, h: 0.235 }  // 中段右：できた日（どや顔）
+    };
+
+    // 下段の背景小物6種の切り出し座標（ユーカリ / カンガルー / 月と雲 / ミモザ / 星 / リース）
+    const PROP_SHEET_RECTS = [
+      { x: 0.07, y: 0.76, w: 0.13, h: 0.21 },
+      { x: 0.21, y: 0.76, w: 0.13, h: 0.21 },
+      { x: 0.35, y: 0.76, w: 0.15, h: 0.21 },
+      { x: 0.51, y: 0.76, w: 0.13, h: 0.21 },
+      { x: 0.65, y: 0.76, w: 0.13, h: 0.21 },
+      { x: 0.79, y: 0.76, w: 0.15, h: 0.21 }
     ];
 
-    const SPRITE_RECTS = {
-      relax:       { x: 0.04,  y: 0.08, w: 0.39,  h: 0.36 },
-      cheer:       { x: 0.42,  y: 0.07, w: 0.30,  h: 0.59 },
-      yay:         { x: 0.70,  y: 0.07, w: 0.26,  h: 0.62 },
-      face_grumpy: { x: 0.04,  y: 0.49, w: 0.165, h: 0.21 },
-      face_smug:   { x: 0.205, y: 0.49, w: 0.165, h: 0.21 },
-      sakura:      { x: 0.09,  y: 0.75, w: 0.10,  h: 0.15 },
-      crown:       { x: 0.23,  y: 0.73, w: 0.08,  h: 0.11 },
-      glasses:     { x: 0.36,  y: 0.80, w: 0.13,  h: 0.12 },
-      ribbon:      { x: 0.56,  y: 0.75, w: 0.09,  h: 0.13 },
-      starpin:     { x: 0.71,  y: 0.79, w: 0.07,  h: 0.10 },
-      scarf:       { x: 0.81,  y: 0.75, w: 0.14,  h: 0.17 }
+    // 個別PNGで差し替えたい場合のフォールバック
+    const KOALA_FILES = {
+      sleep:       './koala_sleep.png',
+      awake:       './koala_awake.png',
+      happy:       './koala_happy.png',
+      face_smug:   './koala_smug.png',
+      face_grumpy: './koala_grumpy.png'
     };
 
-    const GEAR_PRESETS = {
-      relax: {
-        crown:   { left: '16%', top: '16%', width: '17%', rot: -24 },
-        sakura:  { left: '28%', top: '22%', width: '19%', rot: 14 },
-        glasses: { left: '18%', top: '31%', width: '21%', rot: -16 },
-        ribbon:  { left: '25%', top: '20%', width: '16%', rot: 12 },
-        starpin: { left: '10%', top: '24%', width: '13%', rot: -18 },
-        scarf:   { left: '26%', top: '44%', width: '27%', rot: -32 }
-      },
-      cheer: {
-        crown:   { left: '57%', top: '7%',  width: '18%', rot: 4 },
-        sakura:  { left: '68%', top: '14%', width: '20%', rot: 18 },
-        glasses: { left: '57%', top: '20%', width: '23%', rot: 0 },
-        ribbon:  { left: '66%', top: '12%', width: '17%', rot: 16 },
-        starpin: { left: '48%', top: '14%', width: '13%', rot: -14 },
-        scarf:   { left: '57%', top: '34%', width: '30%', rot: 2 }
-      },
-      yay: {
-        crown:   { left: '56%', top: '4%',  width: '18%', rot: 2 },
-        sakura:  { left: '67%', top: '11%', width: '19%', rot: 16 },
-        glasses: { left: '56%', top: '17%', width: '23%', rot: 0 },
-        ribbon:  { left: '65%', top: '9%',  width: '17%', rot: 14 },
-        starpin: { left: '47%', top: '11%', width: '13%', rot: -12 },
-        scarf:   { left: '56%', top: '31%', width: '30%', rot: 0 }
-      }
-    };
+    const PROP_FILES = [
+      './props/prop1.png',
+      './props/prop2.png',
+      './props/prop3.png',
+      './props/prop4.png',
+      './props/prop5.png',
+      './props/prop6.png'
+    ];
 
     const ACTION_DEFS = [
       { id: 'stretch', label: 'ストレッチ' },
@@ -1106,36 +1212,95 @@
       { id: 'nausea',   label: '吐き気' }
     ];
 
-    const ITEMS = [
-      { id: 'sakura',  name: '桜',       price: 20 },
-      { id: 'crown',   name: '王冠',     price: 30 },
-      { id: 'glasses', name: '丸メガネ', price: 30 },
-      { id: 'ribbon',  name: 'リボン',   price: 20 },
-      { id: 'starpin', name: '星ピン',   price: 20 },
-      { id: 'scarf',   name: 'マフラー', price: 40 }
-    ];
+    // コアラのポーズ別メッセージ
+    const MOOD_LABELS = {
+      sleep: 'すやすや',
+      awake: 'ぱちっ',
+      happy: 'わーい！'
+    };
 
-    const QUOTES = ['いいかんじ', 'すっきり', 'ファイト', 'えらい', 'ゆるめよう', 'ナイス'];
+    const QUOTES_BY_POSE = {
+      sleep: ['むにゃ…', 'すやすや', 'あとすこし…', 'ふわぁ'],
+      awake: ['おきたよ', 'いいかんじ', 'あとひとつ！', 'すっきり'],
+      happy: ['えらい！', 'さいこう！', 'ふわふわ肩へ', 'やったね！']
+    };
 
     /* =========================================================================
-       2. 状態管理（localStorage）
+       2. 肩の固さ別ワンポイントアドバイス定義
     ========================================================================= */
-    const STORAGE_KEY = 'ottotto_habit_v4';
+    const STIFFNESS_LEVELS = [
+      {
+        id: 'soft',
+        label: 'かるめ',
+        gentle: false,
+        tag: '予防＆キープ',
+        headline: '大きく動かして血流キープ',
+        point: '動かせるうちに肩甲骨を大きく回すと、石肩への逆戻りを防げます。',
+        menus: [
+          { title: '肩甲骨おおきく回し', cue: '肘で大きな円を描くように後ろ回し', badges: ['前後10回', 'ストレッチ'] },
+          { title: '胸ひらきバンザイ', cue: '両手を上げて息を吐きながら肘を下げる', badges: ['5回', '姿勢リセット'] },
+          { title: 'ローラーで背中ほぐし', cue: '肩甲骨の下に当ててゆっくり転がす', badges: ['30秒', 'フォームローラー'] }
+        ]
+      },
+      {
+        id: 'mid',
+        label: 'はりあり',
+        gentle: false,
+        tag: 'じっくり伸ばす',
+        headline: '胸とワキを開いて肩を前巻きから解放',
+        point: '肩そのものより「胸・ワキ」をゆるめると肩がスッと下がります。',
+        menus: [
+          { title: '壁に手をついて胸のばし', cue: '肘を肩の高さにして体を反対へひねる', badges: ['左右20秒', '巻き肩ケア'] },
+          { title: '首のよこ倒し', cue: '反対の肩を下げたまま耳を肩へ近づける', badges: ['左右20秒', '首こり'] },
+          { title: 'ワキ下ローラー当て', cue: '横向きでワキの下に当てて深呼吸するだけ', badges: ['左右20秒', 'フォームローラー'] }
+        ]
+      },
+      {
+        id: 'hard',
+        label: 'ゴリゴリ',
+        gentle: true,
+        tag: '脱力＆ゆるめる',
+        headline: '強い刺激はNG。力を抜いてじんわり',
+        point: 'ゴリゴリを強く押すと防御反応で余計硬くなります。脱力から始めよう。',
+        menus: [
+          { title: '肩すくめストン脱力', cue: '肩を耳までギュッと上げて一気に脱力', badges: ['5回', '脱力'] },
+          { title: '肩甲骨よせ深呼吸', cue: '息を吐きながら肩甲骨を背骨へそっと寄せる', badges: ['5呼吸', '血流UP'] },
+          { title: '首のうしろ温め＆うなずき', cue: 'あごを軽く引いて小さくうなずく動き', badges: ['10回', 'やさしく'] }
+        ]
+      },
+      {
+        id: 'stone',
+        label: '石みたい',
+        gentle: true,
+        tag: '超やさしく・無理しない',
+        headline: 'ほぐさず「呼吸と温め」だけでOK',
+        point: '指が入らない日はストレッチを頑張らなくて大丈夫。緊張を解くのが最優先。',
+        menus: [
+          { title: '4-6 ゆったり腹式呼吸', cue: '4秒吸って6秒吐き、肩の力を床へ落とす', badges: ['1分', '自律神経'] },
+          { title: '首もとホットタオル', cue: '首の付け根を温めて血流の渋滞をほどく', badges: ['3分', '温めケア'] },
+          { title: '仰向け大の字リセット', cue: '手のひらを上にして床に預けて目を閉じる', badges: ['2分', '休むケア'] }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. 状態管理（localStorage）
+    ========================================================================= */
+    const STORAGE_KEY = 'koaraku_habit_v1';
     const DEFAULT_STATE = {
       sound: true,
-      shells: 40,
-      owned: ['crown'],
-      equipped: ['crown'],
-      logs: {} // 'YYYY-MM-DD': { actions:{stretch,roller}, symptoms:{headache,shoulder,neck,nausea}, rewarded:{stretch,roller} }
+      stiffness: 'hard',
+      logs: {} // 'YYYY-MM-DD': { actions:{stretch,roller}, symptoms:{headache,shoulder,neck,nausea} }
     };
 
     let state = loadState();
-    let sprites = {};
+    let loadedImages = {};   // { sleep, awake, happy, face_smug, face_grumpy }
+    let loadedProps = [];    // 読み込みに成功した小物PNGのDataURL配列
+    let activeProps = [];    // 現在表示中のランダム小物
     let selectedHomeDate = todayKey();
     let justPoppedDate = null;
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
-    let roomPose = 'cheer';
 
     function loadState() {
       try {
@@ -1168,8 +1333,7 @@
       if (!state.logs[key]) {
         state.logs[key] = {
           actions: { stretch: false, roller: false },
-          symptoms: { headache: false, shoulder: false, neck: false, nausea: false },
-          rewarded: { stretch: false, roller: false }
+          symptoms: { headache: false, shoulder: false, neck: false, nausea: false }
         };
       }
       return state.logs[key];
@@ -1198,18 +1362,8 @@
     }
 
     /* =========================================================================
-       3. スプライトシート自動切り出し＆外周フラッドフィル透過
+       4. 画像読み込み＆白背景透過処理
     ========================================================================= */
-    async function initSpriteSheet() {
-      for (const path of SPRITE_PATHS) {
-        try {
-          const img = await loadImage(path);
-          processSpriteSheet(img);
-          return;
-        } catch {}
-      }
-    }
-
     function loadImage(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -1220,30 +1374,87 @@
       });
     }
 
+    async function initAssets() {
+      // 1) スプライトシート（3394.png / koala_sheet.png）から全11パーツを自動切り出し
+      for (const path of SPRITE_SHEET_CANDIDATES) {
+        try {
+          const sheet = await loadImage(path);
+          processSpriteSheet(sheet);
+          break;
+        } catch {}
+      }
+
+      // 2) 未取得パーツがあれば個別コアラPNGから補完
+      if (Object.keys(loadedImages).length < Object.keys(KOALA_FILES).length) {
+        await Promise.all(Object.entries(KOALA_FILES).map(async ([key, path]) => {
+          if (loadedImages[key]) return;
+          try {
+            const img = await loadImage(path);
+            loadedImages[key] = processSingleImage(img);
+          } catch {}
+        }));
+      }
+
+      // 3) シートから小物が取れていなければ個別小物PNGから補完
+      if (loadedProps.length === 0) {
+        const propResults = await Promise.all(PROP_FILES.map(async (path) => {
+          try {
+            const img = await loadImage(path);
+            return processSingleImage(img);
+          } catch {
+            return null;
+          }
+        }));
+        loadedProps = propResults.filter(Boolean);
+      }
+
+      shuffleBackgroundProps(false);
+      renderAll();
+    }
+
+    function cropSheetRegion(img, sw, sh, r) {
+      const sx = Math.floor(sw * r.x);
+      const sy = Math.floor(sh * r.y);
+      const w = Math.max(1, Math.floor(sw * r.w));
+      const h = Math.max(1, Math.floor(sh * r.h));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, sx, sy, w, h, 0, 0, w, h);
+      const imgData = ctx.getImageData(0, 0, w, h);
+      floodFillTransparent(imgData.data, w, h);
+      ctx.putImageData(imgData, 0, 0);
+      return trimCanvas(c);
+    }
+
+    function processSingleImage(img) {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      const imgData = ctx.getImageData(0, 0, w, h);
+      floodFillTransparent(imgData.data, w, h);
+      ctx.putImageData(imgData, 0, 0);
+      return trimCanvas(c);
+    }
+
     function processSpriteSheet(img) {
       const sw = img.naturalWidth || img.width;
       const sh = img.naturalHeight || img.height;
-      const out = {};
 
       for (const [key, r] of Object.entries(SPRITE_RECTS)) {
-        const sx = Math.floor(sw * r.x);
-        const sy = Math.floor(sh * r.y);
-        const w = Math.max(1, Math.floor(sw * r.w));
-        const h = Math.max(1, Math.floor(sh * r.h));
-
-        const c = document.createElement('canvas');
-        c.width = w;
-        c.height = h;
-        const ctx = c.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(img, sx, sy, w, h, 0, 0, w, h);
-
-        const imgData = ctx.getImageData(0, 0, w, h);
-        floodFillTransparent(imgData.data, w, h);
-        ctx.putImageData(imgData, 0, 0);
-        out[key] = trimCanvas(c);
+        if (!loadedImages[key]) {
+          loadedImages[key] = cropSheetRegion(img, sw, sh, r);
+        }
       }
-      sprites = out;
-      renderAll();
+
+      if (loadedProps.length === 0) {
+        loadedProps = PROP_SHEET_RECTS.map(r => cropSheetRegion(img, sw, sh, r));
+      }
     }
 
     function floodFillTransparent(data, w, h) {
@@ -1259,7 +1470,7 @@
         if (a < 20) return true;
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
-        return r >= 232 && g >= 232 && b >= 232 && (max - min) <= 22;
+        return r >= 238 && g >= 238 && b >= 238 && (max - min) <= 18;
       };
 
       const push = (x, y) => {
@@ -1283,20 +1494,6 @@
         if (x < w - 1) push(x + 1, y);
         if (y > 0)     push(x, y - 1);
         if (y < h - 1) push(x, y + 1);
-      }
-
-      for (let y = 1; y < h - 1; y++) {
-        for (let x = 1; x < w - 1; x++) {
-          const idx = y * w + x;
-          if (isBg[idx]) continue;
-          if (isBg[idx - 1] || isBg[idx + 1] || isBg[idx - w] || isBg[idx + w]) {
-            const i = idx * 4;
-            const lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
-            if (lum > 215) {
-              data[i + 3] = Math.round(data[i + 3] * Math.max(0.15, (255 - lum) / 40));
-            }
-          }
-        }
       }
     }
 
@@ -1330,115 +1527,199 @@
     }
 
     /* =========================================================================
-       4. フォールバックSVG＆ラッコ合成レンダラー
+       5. コアラ＆背景小物 フォールバックSVG
     ========================================================================= */
-    function fallbackOtterSVG(pose) {
-      const arms = pose === 'yay'
-        ? `<path d="M74 114 L52 66" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/><path d="M146 114 L168 66" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/>`
-        : pose === 'cheer'
-        ? `<path d="M74 118 L52 84" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/><path d="M146 118 L168 84" stroke="#F48FB1" stroke-width="18" stroke-linecap="round"/><circle cx="48" cy="78" r="14" fill="#FFE082"/><circle cx="172" cy="78" r="14" fill="#FFE082"/>`
-        : `<ellipse cx="76" cy="134" rx="14" ry="9" fill="#F48FB1" transform="rotate(-18 76 134)"/><ellipse cx="144" cy="134" rx="14" ry="9" fill="#F48FB1" transform="rotate(18 144 134)"/>`;
+    function fallbackKoalaSVG(pose) {
+      const ears = `
+        <circle cx="56" cy="78" r="24" fill="#E8C7D4"/>
+        <circle cx="56" cy="78" r="14" fill="#FFF2F6"/>
+        <circle cx="164" cy="78" r="24" fill="#E8C7D4"/>
+        <circle cx="164" cy="78" r="14" fill="#FFF2F6"/>
+      `;
 
+      if (pose === 'sleep') {
+        // 寝ているコアラ（すやすや）
+        return `
+          <svg viewBox="0 0 220 220" style="width:94%;height:94%;filter:drop-shadow(0 12px 18px rgba(236,112,154,0.22));">
+            <ellipse cx="110" cy="176" rx="74" ry="20" fill="#FCE4EC"/>
+            <ellipse cx="110" cy="148" rx="64" ry="42" fill="#EAD0DB"/>
+            <ellipse cx="110" cy="154" rx="44" ry="28" fill="#FFF7FA"/>
+            <circle cx="62" cy="108" r="22" fill="#E8C7D4"/><circle cx="62" cy="108" r="13" fill="#FFF2F6"/>
+            <circle cx="158" cy="108" r="22" fill="#E8C7D4"/><circle cx="158" cy="108" r="13" fill="#FFF2F6"/>
+            <ellipse cx="110" cy="116" rx="46" ry="38" fill="#F2DCE6"/>
+            <ellipse cx="110" cy="122" rx="10" ry="13" fill="#7D5A6B"/>
+            <path d="M84 118 Q91 124 98 118" fill="none" stroke="#5D3C4C" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M122 118 Q129 124 136 118" fill="none" stroke="#5D3C4C" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="82" cy="127" rx="7" ry="4" fill="#F48FB1" opacity="0.5"/>
+            <ellipse cx="138" cy="127" rx="7" ry="4" fill="#F48FB1" opacity="0.5"/>
+            <path d="M104 139 Q110 143 116 139" fill="none" stroke="#6D4357" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="80" cy="158" rx="15" ry="10" fill="#E8C7D4" transform="rotate(14 80 158)"/>
+            <ellipse cx="140" cy="158" rx="15" ry="10" fill="#E8C7D4" transform="rotate(-14 140 158)"/>
+            <path d="M164 62 h12 l-10 12 h12" fill="none" stroke="#EC709A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+            <path d="M180 46 h9 l-8 9 h9" fill="none" stroke="#F48FB1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          </svg>
+        `;
+      }
+
+      if (pose === 'awake') {
+        // 目が覚めたコアラ（ぱちっ）
+        return `
+          <svg viewBox="0 0 220 220" style="width:94%;height:94%;filter:drop-shadow(0 12px 18px rgba(236,112,154,0.22));">
+            <ellipse cx="110" cy="150" rx="52" ry="44" fill="#EAD0DB"/>
+            <ellipse cx="110" cy="154" rx="34" ry="30" fill="#FFF7FA"/>
+            ${ears}
+            <ellipse cx="110" cy="96" rx="46" ry="40" fill="#F2DCE6"/>
+            <ellipse cx="110" cy="100" rx="10" ry="13.5" fill="#7D5A6B"/>
+            <circle cx="88" cy="94" r="5" fill="#4A2C3A"/>
+            <circle cx="86.5" cy="92.2" r="1.8" fill="#FFFFFF"/>
+            <circle cx="132" cy="94" r="5" fill="#4A2C3A"/>
+            <circle cx="130.5" cy="92.2" r="1.8" fill="#FFFFFF"/>
+            <ellipse cx="78" cy="105" rx="7" ry="4" fill="#F48FB1" opacity="0.55"/>
+            <ellipse cx="142" cy="105" rx="7" ry="4" fill="#F48FB1" opacity="0.55"/>
+            <path d="M104 117 Q110 122 116 117" fill="none" stroke="#6D4357" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="76" cy="144" rx="14" ry="10" fill="#E8C7D4" transform="rotate(-18 76 144)"/>
+            <ellipse cx="144" cy="144" rx="14" ry="10" fill="#E8C7D4" transform="rotate(18 144 144)"/>
+            <path d="M168 44 l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#FFD166"/>
+          </svg>
+        `;
+      }
+
+      // 起きて喜ぶコアラ（わーい！）
       return `
-        <svg viewBox="0 0 220 220" style="width:92%;height:92%;filter:drop-shadow(0 12px 18px rgba(236,112,154,0.22));">
-          <defs>
-            <linearGradient id="fbBody" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#F8BBD0"/><stop offset="100%" stop-color="#EC709A"/>
-            </linearGradient>
-          </defs>
-          <path d="M148 166 C188 164 198 182 184 190 C170 198 144 188 140 176 Z" fill="#F48FB1"/>
-          ${arms}
-          <path d="M64 114 C56 158 66 192 110 192 C154 192 164 158 156 114 C150 86 134 72 110 72 C86 72 70 86 64 114 Z" fill="url(#fbBody)"/>
-          <ellipse cx="110" cy="146" rx="34" ry="38" fill="#FFF7FA"/>
-          <circle cx="72" cy="68" r="11" fill="#F48FB1"/>
-          <circle cx="148" cy="68" r="11" fill="#F48FB1"/>
-          <ellipse cx="110" cy="86" rx="44" ry="36" fill="#F8BBD0"/>
-          <ellipse cx="110" cy="94" rx="32" ry="22" fill="#FFF7FA"/>
-          <circle cx="93" cy="85" r="4.8" fill="#4A2C3A"/>
-          <circle cx="127" cy="85" r="4.8" fill="#4A2C3A"/>
-          <ellipse cx="110" cy="90" rx="5.8" ry="4" fill="#6D4357"/>
-          <path d="M103 98 Q110 104 117 98" fill="none" stroke="#6D4357" stroke-width="2.5" stroke-linecap="round"/>
+        <svg viewBox="0 0 220 220" style="width:94%;height:94%;filter:drop-shadow(0 12px 18px rgba(236,112,154,0.24));">
+          <path d="M74 134 L48 92" stroke="#E8C7D4" stroke-width="20" stroke-linecap="round"/>
+          <path d="M146 134 L172 92" stroke="#E8C7D4" stroke-width="20" stroke-linecap="round"/>
+          <ellipse cx="110" cy="148" rx="48" ry="44" fill="#EAD0DB"/>
+          <ellipse cx="110" cy="152" rx="32" ry="30" fill="#FFF7FA"/>
+          <ellipse cx="84" cy="186" rx="14" ry="10" fill="#E8C7D4"/>
+          <ellipse cx="136" cy="186" rx="14" ry="10" fill="#E8C7D4"/>
+          ${ears}
+          <ellipse cx="110" cy="94" rx="46" ry="39" fill="#F2DCE6"/>
+          <ellipse cx="110" cy="98" rx="10" ry="13" fill="#7D5A6B"/>
+          <path d="M82 94 Q88 86 94 94" fill="none" stroke="#4A2C3A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M126 94 Q132 86 138 94" fill="none" stroke="#4A2C3A" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="78" cy="104" rx="7.5" ry="4.5" fill="#EC709A" opacity="0.6"/>
+          <ellipse cx="142" cy="104" rx="7.5" ry="4.5" fill="#EC709A" opacity="0.6"/>
+          <path d="M101 114 Q110 126 119 114 Z" fill="#EC709A"/>
+          <path d="M44 56 l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#FFD166"/>
+          <path d="M176 48 l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#EC709A"/>
         </svg>
       `;
-    }
-
-    function fallbackItemSVG(id) {
-      const map = {
-        sakura:  `<svg width="32" height="32" viewBox="0 0 40 40"><circle cx="20" cy="12" r="6" fill="#F48FB1"/><circle cx="28" cy="18" r="6" fill="#F8BBD0"/><circle cx="25" cy="27" r="6" fill="#F48FB1"/><circle cx="15" cy="27" r="6" fill="#F8BBD0"/><circle cx="12" cy="18" r="6" fill="#F48FB1"/><circle cx="20" cy="20" r="4.5" fill="#FFE082"/></svg>`,
-        crown:   `<svg width="32" height="32" viewBox="0 0 40 40"><path d="M7 28L10 13l6 6 4-8 4 8 6-6 3 15H7z" fill="#FFD166"/></svg>`,
-        glasses: `<svg width="32" height="32" viewBox="0 0 40 40"><circle cx="13" cy="20" r="6.5" fill="none" stroke="#6D4357" stroke-width="2.4"/><circle cx="27" cy="20" r="6.5" fill="none" stroke="#6D4357" stroke-width="2.4"/><path d="M19.5 20h1" stroke="#6D4357" stroke-width="2.4"/></svg>`,
-        ribbon:  `<svg width="32" height="32" viewBox="0 0 40 40"><path d="M20 20L8 12v16l12-8z" fill="#EC709A"/><path d="M20 20l12-8v16l-12-8z" fill="#F48FB1"/><circle cx="20" cy="20" r="4" fill="#E05686"/></svg>`,
-        starpin: `<svg width="32" height="32" viewBox="0 0 40 40"><path d="M20 6l4 9 9.5 1-7 6.5 2 9.5L20 27l-8.5 5 2-9.5-7-6.5L16 15l4-9z" fill="#FFD166"/></svg>`,
-        scarf:   `<svg width="32" height="32" viewBox="0 0 40 40"><rect x="6" y="16" width="28" height="9" rx="4.5" fill="#F48FB1"/><rect x="23" y="21" width="7" height="13" rx="3.5" fill="#F8BBD0"/></svg>`
-      };
-      return map[id] || '';
     }
 
     function fallbackFaceSVG(type) {
       if (type === 'face_smug') {
+        // できた日：どや顔コアラ
         return `
           <svg viewBox="0 0 64 64" aria-label="どや顔">
-            <circle cx="13" cy="22" r="7" fill="#F48FB1"/>
-            <circle cx="51" cy="22" r="7" fill="#F48FB1"/>
-            <ellipse cx="32" cy="34" rx="24" ry="20" fill="#F8BBD0"/>
-            <ellipse cx="32" cy="39" rx="18" ry="13" fill="#FFF7FA"/>
-            <ellipse cx="17" cy="37" rx="4" ry="2.4" fill="#F48FB1" opacity="0.55"/>
-            <ellipse cx="47" cy="37" rx="4" ry="2.4" fill="#F48FB1" opacity="0.55"/>
-            <path d="M20 27 L27 29" stroke="#6D4357" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M37 28 Q41 25 45 27" fill="none" stroke="#6D4357" stroke-width="2.2" stroke-linecap="round"/>
-            <ellipse cx="23.5" cy="32" rx="3.4" ry="2.3" fill="#4A2C3A"/>
-            <ellipse cx="40.5" cy="32" rx="3.4" ry="2.3" fill="#4A2C3A"/>
-            <ellipse cx="32" cy="36" rx="4.2" ry="3" fill="#6D4357"/>
-            <path d="M25 42 Q32 47 39 41" fill="none" stroke="#6D4357" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="13" cy="24" r="9.5" fill="#E8C7D4"/><circle cx="13" cy="24" r="5.5" fill="#FFF2F6"/>
+            <circle cx="51" cy="24" r="9.5" fill="#E8C7D4"/><circle cx="51" cy="24" r="5.5" fill="#FFF2F6"/>
+            <ellipse cx="32" cy="34" rx="21" ry="19" fill="#F2DCE6"/>
+            <ellipse cx="32" cy="36" rx="4.5" ry="6" fill="#7D5A6B"/>
+            <path d="M19 27 L26 29" stroke="#6D4357" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M38 28 Q41.5 25 45 27" fill="none" stroke="#6D4357" stroke-width="2.1" stroke-linecap="round"/>
+            <ellipse cx="22.5" cy="32" rx="3.2" ry="2.2" fill="#4A2C3A"/>
+            <ellipse cx="41.5" cy="32" rx="3.2" ry="2.2" fill="#4A2C3A"/>
+            <ellipse cx="18" cy="39" rx="3.8" ry="2.2" fill="#F48FB1" opacity="0.6"/>
+            <ellipse cx="46" cy="39" rx="3.8" ry="2.2" fill="#F48FB1" opacity="0.6"/>
+            <path d="M25 45 Q32 49.5 39 44" fill="none" stroke="#6D4357" stroke-width="2.3" stroke-linecap="round"/>
           </svg>
         `;
       }
+      // できなかった日：むっとした顔コアラ
       return `
         <svg viewBox="0 0 64 64" aria-label="むっとした顔">
-          <circle cx="13" cy="22" r="7" fill="#F48FB1"/>
-          <circle cx="51" cy="22" r="7" fill="#F48FB1"/>
-          <ellipse cx="32" cy="34" rx="24" ry="20" fill="#F8BBD0"/>
-          <ellipse cx="32" cy="39" rx="18" ry="13" fill="#FFF7FA"/>
-          <path d="M19 26 L27 30" stroke="#6D4357" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M45 26 L37 30" stroke="#6D4357" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="23.5" cy="33" r="2.8" fill="#4A2C3A"/>
-          <circle cx="40.5" cy="33" r="2.8" fill="#4A2C3A"/>
-          <ellipse cx="32" cy="37" rx="4" ry="2.8" fill="#6D4357"/>
-          <path d="M27 44 Q32 40 37 44" fill="none" stroke="#6D4357" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="13" cy="24" r="9.5" fill="#E8C7D4"/><circle cx="13" cy="24" r="5.5" fill="#FFF2F6"/>
+          <circle cx="51" cy="24" r="9.5" fill="#E8C7D4"/><circle cx="51" cy="24" r="5.5" fill="#FFF2F6"/>
+          <ellipse cx="32" cy="34" rx="21" ry="19" fill="#F2DCE6"/>
+          <ellipse cx="32" cy="36" rx="4.5" ry="6" fill="#7D5A6B"/>
+          <path d="M18 27 L26 30.5" stroke="#6D4357" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M46 27 L38 30.5" stroke="#6D4357" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="22.5" cy="33.5" r="2.6" fill="#4A2C3A"/>
+          <circle cx="41.5" cy="33.5" r="2.6" fill="#4A2C3A"/>
+          <path d="M27 46 Q32 42 37 46" fill="none" stroke="#6D4357" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       `;
     }
 
+    // PNG未配置時でも楽しめるランダム背景小物SVGプール
+    const FALLBACK_PROP_SVGS = [
+      // ユーカリの葉
+      `<svg viewBox="0 0 64 64"><path d="M14 52 C24 38 38 26 50 12" fill="none" stroke="#8FB9A8" stroke-width="3" stroke-linecap="round"/><ellipse cx="26" cy="34" rx="9" ry="6" fill="#A8D5BA" transform="rotate(-35 26 34)"/><ellipse cx="38" cy="34" rx="9" ry="6" fill="#BFE3CC" transform="rotate(28 38 34)"/><ellipse cx="44" cy="20" rx="8" ry="5.5" fill="#A8D5BA" transform="rotate(-25 44 20)"/></svg>`,
+      // ピンクの花
+      `<svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="10" fill="#F8BBD0"/><circle cx="45" cy="28" r="10" fill="#F48FB1"/><circle cx="40" cy="43" r="10" fill="#F8BBD0"/><circle cx="24" cy="43" r="10" fill="#F48FB1"/><circle cx="19" cy="28" r="10" fill="#F8BBD0"/><circle cx="32" cy="32" r="8" fill="#FFE082"/></svg>`,
+      // ふわふわ雲
+      `<svg viewBox="0 0 64 64"><path d="M18 44h28a10 10 0 0 0 1-20 14 14 0 0 0-27-3 9 9 0 0 0-2 23z" fill="#FFFFFF" opacity="0.92"/></svg>`,
+      // あったかティーカップ
+      `<svg viewBox="0 0 64 64"><path d="M16 28h24v12a12 12 0 0 1-24 0V28z" fill="#F8BBD0"/><path d="M40 31h5a5 5 0 0 1 0 10h-5" fill="none" stroke="#F48FB1" stroke-width="3.5" stroke-linecap="round"/><path d="M23 22c0-3 3-3 3-6M31 22c0-3 3-3 3-6" fill="none" stroke="#EC709A" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/></svg>`,
+      // 三日月と星
+      `<svg viewBox="0 0 64 64"><path d="M38 14a16 16 0 1 0 14 24 13 13 0 1 1-14-24z" fill="#FFE082"/><path d="M46 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#F48FB1"/></svg>`,
+      // リボン
+      `<svg viewBox="0 0 64 64"><path d="M32 32 L12 18 v28 z" fill="#F48FB1"/><path d="M32 32 L52 18 v28 z" fill="#F8BBD0"/><circle cx="32" cy="32" r="6.5" fill="#EC709A"/></svg>`,
+      // ハートクッション
+      `<svg viewBox="0 0 64 64"><path d="M32 52S12 39 12 25a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 27-20 27z" fill="#F8BBD0"/></svg>`
+    ];
+
     function getFaceMarkup(type) {
-      return sprites[type]
-        ? `<img src="${sprites[type]}" alt="${type}" />`
+      return loadedImages[type]
+        ? `<img src="${loadedImages[type]}" alt="${type}" />`
         : fallbackFaceSVG(type);
     }
 
-    function renderOtterInto(containerId, poseKey) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
+    /* =========================================================================
+       6. ランダム背景小物システム
+    ========================================================================= */
+    function shuffleBackgroundProps(withFeedback = false) {
+      if (withFeedback) playTone('tap');
 
-      const baseHTML = sprites[poseKey]
-        ? `<img class="otter-base-img" src="${sprites[poseKey]}" alt="${poseKey}" />`
-        : fallbackOtterSVG(poseKey);
+      const pool = loadedProps.length > 0
+        ? loadedProps.map(src => ({ type: 'img', content: src }))
+        : FALLBACK_PROP_SVGS.map(svg => ({ type: 'svg', content: svg }));
 
-      const presets = GEAR_PRESETS[poseKey] || GEAR_PRESETS.cheer;
-      let gearHTML = '';
-      state.equipped.forEach(itemId => {
-        const p = presets[itemId];
-        if (!p) return;
-        const style = `left:${p.left}; top:${p.top}; width:${p.width}; transform:translate(-50%,-50%) rotate(${p.rot}deg);`;
-        gearHTML += sprites[itemId]
-          ? `<img class="gear-piece" src="${sprites[itemId]}" style="${style}" alt="${itemId}" />`
-          : `<div class="gear-piece" style="${style} display:flex;justify-content:center;">${fallbackItemSVG(itemId)}</div>`;
-      });
+      // フィッシャー–イェーツでシャッフルして3〜4個選ぶ
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
 
-      el.innerHTML = `${baseHTML}<div class="otter-gear-layer">${gearHTML}</div>`;
+      const slots = [0, 1, 2, 3];
+      for (let i = slots.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [slots[i], slots[j]] = [slots[j], slots[i]];
+      }
+
+      const count = Math.min(3, copy.length);
+      activeProps = Array.from({ length: count }, (_, idx) => ({
+        slot: slots[idx],
+        item: copy[idx],
+        dur: (3.6 + Math.random() * 1.8).toFixed(2),
+        delay: (Math.random() * 1.2).toFixed(2),
+        r0: Math.round(Math.random() * 12 - 6),
+        r1: Math.round(Math.random() * 12 - 6)
+      }));
+
+      renderBackgroundProps();
+    }
+
+    function renderBackgroundProps() {
+      const layer = document.getElementById('bg-props-layer');
+      if (!layer) return;
+
+      layer.innerHTML = activeProps.map(p => {
+        const inner = p.item.type === 'img'
+          ? `<img src="${p.item.content}" alt="prop" />`
+          : p.item.content;
+        return `
+          <div class="bg-prop prop-slot-${p.slot}" style="--dur:${p.dur}s; --delay:-${p.delay}s; --r0:${p.r0}deg; --r1:${p.r1}deg;">
+            ${inner}
+          </div>
+        `;
+      }).join('');
     }
 
     /* =========================================================================
-       5. Web Audio API 効果音＆SVGパーティクル
+       7. Web Audio API 効果音＆SVGパーティクル
     ========================================================================= */
     let audioCtx = null;
     function playTone(type) {
@@ -1502,7 +1783,7 @@
     }
 
     /* =========================================================================
-       6. ホーム画面ロジック
+       8. ホーム画面ロジック
     ========================================================================= */
     function switchTab(tab) {
       playTone('tap');
@@ -1510,7 +1791,7 @@
       document.getElementById(`view-${tab}`).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'record') renderRecordView();
-      if (tab === 'room') renderRoomView();
+      if (tab === 'advice') renderAdviceView();
     }
 
     function toggleSound() {
@@ -1534,32 +1815,38 @@
       renderHomeView();
     }
 
-    function onOtterTap(e) {
+    function getPoseForCount(count) {
+      if (count >= 2) return 'happy';
+      if (count === 1) return 'awake';
+      return 'sleep';
+    }
+
+    function onKoalaTap(e) {
       playTone('tap');
       triggerSquish();
       const rect = document.getElementById('hero-touch').getBoundingClientRect();
       spawnParticles(e ? e.clientX : rect.left + rect.width / 2, e ? e.clientY : rect.top + rect.height / 2, 6);
 
+      const pose = getPoseForCount(getActionCount(selectedHomeDate));
+      const pool = QUOTES_BY_POSE[pose] || QUOTES_BY_POSE.sleep;
       const b = document.getElementById('hero-bubble');
-      b.textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+      b.textContent = pool[Math.floor(Math.random() * pool.length)];
       b.classList.remove('show');
       void b.offsetWidth;
       b.classList.add('show');
     }
 
-    function toggleAction(actionId, e, targetDate = selectedHomeDate) {
-      const log = getDayLog(targetDate);
+    function toggleAction(actionId, e) {
+      const log = getDayLog(selectedHomeDate);
       const next = !log.actions[actionId];
       log.actions[actionId] = next;
 
       if (next) {
-        state.shells += 10;
-        justPoppedDate = targetDate;
+        justPoppedDate = selectedHomeDate;
         playTone('sparkle');
-        if (e) spawnParticles(e.clientX, e.clientY, 8);
-        if (targetDate === selectedHomeDate) triggerSquish();
+        if (e) spawnParticles(e.clientX, e.clientY, 9);
+        triggerSquish();
       } else {
-        state.shells = Math.max(0, state.shells - 10);
         playTone('tap');
       }
 
@@ -1568,9 +1855,9 @@
       justPoppedDate = null;
     }
 
-    function toggleSymptom(symId, targetDate = selectedHomeDate) {
+    function toggleSymptom(symId) {
       playTone('tap');
-      const log = getDayLog(targetDate);
+      const log = getDayLog(selectedHomeDate);
       log.symptoms[symId] = !log.symptoms[symId];
       saveState();
       renderAll();
@@ -1578,12 +1865,23 @@
 
     function renderHomeView() {
       document.getElementById('pill-streak').textContent = calcStreak();
-      document.getElementById('pill-shells').textContent = state.shells;
       renderSoundIcon();
 
-      // 週間ハビットバー（直近7日間：6日前〜今日）
-      const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
+      // 日付ラベル＆「今日へ」ボタン
       const today = todayKey();
+      const dateLbl = document.getElementById('home-date-label');
+      const backBtn = document.getElementById('back-today-btn');
+      if (selectedHomeDate === today) {
+        dateLbl.textContent = '今日';
+        backBtn.classList.remove('show');
+      } else {
+        const [, m, d] = selectedHomeDate.split('-');
+        dateLbl.textContent = `${Number(m)}月${Number(d)}日`;
+        backBtn.classList.add('show');
+      }
+
+      // 週間ハビットバー（直近7日間）
+      const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
       const weekEl = document.getElementById('week-grid');
 
       weekEl.innerHTML = Array.from({ length: 7 }, (_, i) => {
@@ -1619,10 +1917,19 @@
         `;
       }).join('');
 
-      // 選択日のラッコポーズ連動（0: relax / 1: cheer / 2: yay）
+      // コアラのポーズ（0: 寝る / 1: 目が覚める / 2: 起きて喜ぶ）
       const count = getActionCount(selectedHomeDate);
-      const pose = count >= 2 ? 'yay' : (count === 1 ? 'cheer' : 'relax');
-      renderOtterInto('hero-otter-stage', pose);
+      const pose = getPoseForCount(count);
+      const rig = document.getElementById('hero-rig');
+      rig.classList.remove('pose-sleep', 'pose-awake', 'pose-happy');
+      rig.classList.add(`pose-${pose}`);
+
+      const stage = document.getElementById('hero-koala-stage');
+      stage.innerHTML = loadedImages[pose]
+        ? `<img class="koala-base-img" src="${loadedImages[pose]}" alt="${pose}" />`
+        : fallbackKoalaSVG(pose);
+
+      document.getElementById('hero-mood-pill').textContent = MOOD_LABELS[pose];
 
       // 「やったこと」＆「症状」ボタン状態
       const log = getDayLog(selectedHomeDate);
@@ -1634,7 +1941,7 @@
     }
 
     /* =========================================================================
-       7. きろく画面（カレンダー＆月間内訳）
+       9. きろく画面（カレンダー＆月間内訳）
     ========================================================================= */
     function shiftCalMonth(delta) {
       playTone('tap');
@@ -1674,7 +1981,6 @@
       document.getElementById('rec-total').textContent = totalCare;
       document.getElementById('cal-month-label').textContent = `${calYear}年${calMonth + 1}月`;
 
-      // 月間カレンダー描画（どや顔・むっとした顔表示）
       const firstDay = new Date(calYear, calMonth, 1);
       const startBlank = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
@@ -1709,7 +2015,6 @@
       }
       document.getElementById('cal-grid').innerHTML = cells;
 
-      // 今月の内訳横バー
       const maxAct = Math.max(1, actCounts.stretch, actCounts.roller);
       document.getElementById('bars-actions').innerHTML = ACTION_DEFS.map(a => `
         <div class="bar-row">
@@ -1730,71 +2035,98 @@
     }
 
     /* =========================================================================
-       8. へや画面（きせかえ）
+       10. アドバイス画面（肩の固さ×今日の症状）
     ========================================================================= */
-    function setRoomPose(pose) {
+    function selectStiffness(id) {
       playTone('tap');
-      roomPose = pose;
-      renderRoomView();
-    }
-
-    function renderRoomView() {
-      document.getElementById('room-shells').textContent = state.shells;
-      renderOtterInto('room-otter-stage', roomPose);
-
-      document.querySelectorAll('.pose-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.pose === roomPose);
-      });
-
-      document.getElementById('room-items').innerHTML = ITEMS.map(item => {
-        const owned = state.owned.includes(item.id);
-        const equipped = state.equipped.includes(item.id);
-        const thumb = sprites[item.id] ? `<img src="${sprites[item.id]}" alt="${item.name}" />` : fallbackItemSVG(item.id);
-        const tagCls = equipped ? 'equipped' : (owned ? 'owned' : '');
-        const tagTxt = equipped ? '装備中' : (owned ? '装備' : `${item.price}`);
-        return `
-          <button class="card item-card tap ${equipped ? 'equipped' : ''}" onclick="toggleItem('${item.id}', event)">
-            <div class="item-thumb">${thumb}</div>
-            <span class="item-name">${item.name}</span>
-            <span class="item-tag ${tagCls}">${tagTxt}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function toggleItem(id, e) {
-      const item = ITEMS.find(x => x.id === id);
-      if (!item) return;
-
-      if (state.owned.includes(id)) {
-        playTone('tap');
-        const idx = state.equipped.indexOf(id);
-        if (idx >= 0) state.equipped.splice(idx, 1);
-        else state.equipped.push(id);
-      } else {
-        if (state.shells < item.price) return;
-        playTone('sparkle');
-        if (e) spawnParticles(e.clientX, e.clientY, 8);
-        state.shells -= item.price;
-        state.owned.push(id);
-        state.equipped.push(id);
-      }
+      state.stiffness = id;
       saveState();
-      renderAll();
+      renderAdviceView();
+    }
+
+    function getStiffIconSVG(id) {
+      const map = {
+        soft:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 14a4 4 0 0 1 1-7.8A5.5 5.5 0 0 1 16.5 7 3.5 3.5 0 0 1 19 14H5z"/></svg>`,
+        mid:   `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M9 12h6"/></svg>`,
+        hard:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 20 8.5 18 19 6 19 4 8.5"/></svg>`,
+        stone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l3-9 6-4 7 5-2 8H4z"/><path d="M10 10l2 3 3-1"/></svg>`
+      };
+      return map[id] || '';
+    }
+
+    function getMenuIconSVG(idx) {
+      const icons = [
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M6 10.5l6 2 6-2"/><path d="M12 12.5V19"/></svg>`,
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.5-8.5-8.5C2.5 9 4.5 6 7.5 6c1.8 0 3.3 1 4.5 2.5C13.2 7 14.7 6 16.5 6c3 0 5 3 4 6-1.5 4-8.5 8.5-8.5 8.5z"/></svg>`,
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M7 16a5 5 0 0 1 10 0"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>`
+      ];
+      return icons[idx % icons.length];
+    }
+
+    function renderAdviceView() {
+      // 固さセレクター描画
+      const grid = document.getElementById('stiff-grid');
+      grid.innerHTML = STIFFNESS_LEVELS.map(lv => `
+        <button class="stiff-btn tap ${state.stiffness === lv.id ? 'active' : ''}" onclick="selectStiffness('${lv.id}')">
+          <span class="stiff-ico">${getStiffIconSVG(lv.id)}</span>
+          <span class="stiff-label">${lv.label}</span>
+        </button>
+      `).join('');
+
+      const lv = STIFFNESS_LEVELS.find(x => x.id === state.stiffness) || STIFFNESS_LEVELS[2];
+      const todayLog = getDayLog(todayKey());
+      const activeSyms = SYMPTOM_DEFS.filter(s => todayLog.symptoms[s.id]);
+      const hasHeavySym = todayLog.symptoms.headache || todayLog.symptoms.nausea;
+
+      const heroEl = document.getElementById('advice-hero');
+      heroEl.className = `advice-hero ${(lv.gentle || hasHeavySym) ? 'gentle' : ''}`;
+
+      const pointText = hasHeavySym
+        ? '頭痛・吐き気がある日は強い圧や首の大きな動きを避け、呼吸と温めを優先しよう。'
+        : lv.point;
+
+      const symPills = activeSyms.length > 0
+        ? `<div class="sym-sync-row">${activeSyms.map(s => `<span class="sym-sync-pill">${s.label}</span>`).join('')}</div>`
+        : '';
+
+      heroEl.innerHTML = `
+        <div class="advice-hero-top">
+          <span class="advice-tag">${hasHeavySym ? '安静・やさしくケア' : lv.tag}</span>
+        </div>
+        <div class="advice-headline">${hasHeavySym ? '無理せず休むのもケアのひとつ' : lv.headline}</div>
+        <div class="advice-point">${pointText}</div>
+        ${symPills}
+      `;
+
+      // 頭痛・吐き気がある場合は「石みたい」相当のやさしいメニューを優先
+      const menus = hasHeavySym ? STIFFNESS_LEVELS[3].menus : lv.menus;
+      document.getElementById('advice-menus').innerHTML = menus.map((m, idx) => `
+        <div class="card menu-card">
+          <div class="menu-ico">${getMenuIconSVG(idx)}</div>
+          <div class="menu-body">
+            <div class="menu-title">${m.title}</div>
+            <div class="menu-cue">${m.cue}</div>
+            <div class="menu-badges">
+              ${m.badges.map(b => `<span class="menu-badge">${b}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
     function renderAll() {
       renderHomeView();
       if (document.getElementById('view-record').classList.contains('active')) renderRecordView();
-      if (document.getElementById('view-room').classList.contains('active')) renderRoomView();
+      if (document.getElementById('view-advice').classList.contains('active')) renderAdviceView();
     }
 
     /* =========================================================================
-       9. 初期化
+       11. 初期化
     ========================================================================= */
     window.onload = () => {
+      shuffleBackgroundProps(false);
       renderAll();
-      initSpriteSheet();
+      initAssets();
     };
   </script>
 </body>
